@@ -189,3 +189,18 @@
   .journal-feature-copy { padding: 14px; }
   .journal-feature-copy > p:last-child { font-size: 14px; line-height: 1.45; }
 }
+/* Give the review comparison graphics enough room to read in the index. */
+.journal-grid > .card:has(> .journal-thumb--review-cover) {
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 10px;
+}
+.journal-grid .journal-thumb--review-cover {
+  grid-column: 1;
+  grid-row: 1;
+  max-width: none;
+  aspect-ratio: 1200 / 630;
+  background: #eaf3fa;
+}
+
+.journal-feature--review-cover { grid-template-columns: minmax(0, 1fr); }
+.journal-feature--review-cover img { height: auto; object-fit: contain; }
