@@ -346,9 +346,9 @@
 <noscript><link rel="stylesheet" href="enquiry-flow.css?v=20261123-contact-form"></noscript>
 <link rel="stylesheet" href="legal-notice.css">
 <script src="submission-terms.js" defer></script>
-<link rel="stylesheet" href="home.css?v=20261128-fee-rows">
+<link rel="stylesheet" href="home.css?v=20261128-calculator-breakdown-fill">
 <script src="form-submission.js?v=20261108-backend" defer></script>
-<script src="enquiry-flow.js?v=20261126-form-recovery" defer></script>
+<script src="enquiry-flow.js?v=20261128-compact-context" defer></script>
 </head>
 <body class="home-page">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -459,14 +459,37 @@
             <div class="calculator" id="review-count" role="group" aria-labelledby="estimate-title">
                 <div class="estimate-head"><h3 id="estimate-title">Build your estimate</h3><span>CAD</span></div>
                 <div class="estimate-body">
-                    <div class="estimate-selection"><div><label for="reviewQuantity">How many reviews?</label><p class="quantity-hint" id="quantity-help">Choose between 1 and 50.</p></div><div class="quantity"><button type="button" id="decreaseQty" aria-label="Remove one review" disabled>&minus;</button><input type="number" id="reviewQuantity" value="1" min="1" max="50" inputmode="numeric" aria-describedby="quantity-help"><button type="button" id="increaseQty" aria-label="Add one review">+</button></div></div>
-                    <div role="status">
-                        <div class="total-row"><span>Upfront</span><strong id="upfrontTotal">$45.00</strong></div>
-                        <div class="total-row"><span>Success fees if all are removed</span><strong id="successTotal">$95.00</strong></div>
-                        <div class="total-row fee-total"><span>Total if all are removed</span><strong id="combinedTotal">$140</strong></div>
+                    <label for="reviewQuantity">How many reviews?</label>
+                    <div class="estimate-selection">
+                        <div class="quantity">
+                            <button type="button" id="decreaseQty" aria-label="Remove one review" disabled>&minus;</button>
+                            <input type="number" id="reviewQuantity" value="1" min="1" max="50" inputmode="numeric" aria-describedby="quantity-help">
+                            <button type="button" id="increaseQty" aria-label="Add one review">+</button>
+                        </div>
+                        <p class="quantity-hint" id="quantity-help">1–50 reviews</p>
+                    </div>
+                    <div class="estimate-presets" role="group" aria-label="Common review quantities">
+                        <button type="button" data-review-count="1" aria-pressed="true">1 review</button>
+                        <button type="button" data-review-count="3" aria-pressed="false">3 reviews</button>
+                        <button type="button" data-review-count="5" aria-pressed="false">5 reviews</button>
+                        <button type="button" data-review-count="10" aria-pressed="false">10 reviews</button>
+                    </div>
+                    <div class="estimate-breakdown" role="status">
+                        <div class="total-row">
+                            <span class="estimate-line-label">Upfront fee<span class="estimate-line-detail">$45 per review you approve</span></span>
+                            <strong id="upfrontTotal">$45.00</strong>
+                        </div>
+                        <div class="total-row">
+                            <span class="estimate-line-label">Success fees if all are removed<span class="estimate-line-detail">$95 per review removed</span></span>
+                            <strong id="successTotal">$95.00</strong>
+                        </div>
+                        <div class="total-row fee-total">
+                            <span class="estimate-line-label">Total if all are removed</span>
+                            <strong id="combinedTotal">$140</strong>
+                        </div>
                     </div>
                     <a class="btn btn-primary open-order" href="#assessment">Get my free assessment <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
-                    <p class="estimate-note">No payment now. Success fees apply only to reviews that are removed.</p>
+                    <p class="estimate-note">Fees in CAD before applicable taxes. No payment to enquire.</p>
                 </div>
             </div>
         </div>
@@ -494,13 +517,20 @@
                 <div class="form-group"><label for="phone">Phone (optional)</label><input type="tel" id="phone" name="phone_number" autocomplete="tel" placeholder="555-123-4567"></div>
             </div>
             <div class="form-group"><label for="businessUrl">Google profile or review link (optional)</label><input type="text" id="businessUrl" name="business_url" placeholder="https://maps.app.goo.gl/…"></div>
-            <div class="form-group form-review-count"><label for="formReviewQuantity">Number of reviews *</label><input type="number" id="formReviewQuantity" name="review_count" value="1" min="1" max="50" inputmode="numeric" required></div>
+            <div class="form-group form-review-count">
+                <label for="formReviewQuantity">Number of reviews *</label>
+                <div class="form-count-stepper">
+                    <button type="button" id="formDecreaseQty" aria-label="Remove one review" disabled>&minus;</button>
+                    <input type="number" id="formReviewQuantity" name="review_count" value="1" min="1" max="50" inputmode="numeric" required>
+                    <button type="button" id="formIncreaseQty" aria-label="Add one review">+</button>
+                </div>
+            </div>
             <div class="form-group">
                 <label for="reviewLinks">Review link(s)</label>
                 <textarea id="reviewLinks" name="review_links" rows="2" placeholder="Paste one review link per line, if available." aria-describedby="reviewLinksHelp"></textarea>
                 <small class="form-help" id="reviewLinksHelp"><i class="fa-solid fa-circle-info" aria-hidden="true"></i>If no individual link is provided, we will use the latest one-star review(s) on the profile, up to the number selected, for the removal assessment.</small>
             </div>
-            <div class="form-group"><label for="removalReason">Additional context (optional)</label><textarea id="removalReason" name="reason" rows="2" placeholder="A short explanation is enough. Please leave out passwords and private records."></textarea></div>
+            <div class="form-group"><label for="removalReason">Additional context (optional)</label><textarea id="removalReason" name="reason" rows="2" placeholder="Describe what happened."></textarea></div>
             <!-- submission legal notice start --><input type="hidden" name="terms_version" value="2026-11-21-lead-funnel"><input type="hidden" name="terms_url" value="https://reviewsboost.ca/terms-of-service.html"><input type="hidden" name="terms_snapshot_url" value="https://reviewsboost.ca/legal-versions/policies-2026-11-21-lead-funnel.json"><input type="hidden" name="privacy_version" value="2026-11-21-lead-funnel"><input type="hidden" name="privacy_url" value="https://reviewsboost.ca/privacy-policy.html"><input type="hidden" name="terms_language" value="en-CA"><input type="hidden" name="terms_acknowledgement" value="By submitting, you agree to the Terms of Service and acknowledge the Privacy Policy. Removal is not guaranteed."><p class="submission-legal" id="submission-legal" data-version="2026-11-21-lead-funnel">By submitting, you agree to the <a href="terms-of-service.html" target="_blank" rel="noopener">Terms of Service</a> and acknowledge the <a href="privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a>. Removal is not guaranteed.</p><!-- submission legal notice end --><button class="btn btn-primary" id="submitButton" type="submit" disabled aria-describedby="submission-legal">Submit Removal Request <i class="fa-solid fa-arrow-right"></i></button>
             <p class="form-status" id="formStatus" role="status" aria-live="polite">Loading the secure form. If this message stays here, reload the page.</p>
             <p class="form-privacy"><i class="fa-solid fa-lock"></i> Your submission is handled according to our <a href="privacy-policy.html">privacy policy</a>.</p>
@@ -537,21 +567,21 @@
                     <h3>Google Review Removal in Toronto</h3>
                     <p>Toronto businesses can send any bad Google review directly to our removal team. We manage the review from assessment through follow-up and provide clear status updates throughout the service.</p>
                     <p class="city-areas"><strong>Toronto and the GTA:</strong> Downtown Toronto, North York, Scarborough, Etobicoke, Mississauga, Brampton, Vaughan, Markham and surrounding communities.</p>
-                    <a href="#assessment">Start Toronto Google review removal <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+                    <a href="#assessment">Start Toronto Google review removal <i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
                 </article>
                 <article class="city-card" id="montreal">
                     <span class="city-rank">#2 Canadian Metro</span>
                     <h3>Google Review Removal in Montreal (Montréal)</h3>
                     <p>Businesses in Montréal can use the same fully managed Google review removal service in English or through our <a href="suppression-avis-google.html" lang="fr-CA">French Google review removal page</a>, with pricing in Canadian dollars.</p>
                     <p class="city-areas"><strong>Greater Montréal:</strong> Montréal, Laval, Longueuil, the West Island, North Shore and South Shore.</p>
-                    <a href="#assessment">Start Montréal review removal <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+                    <a href="#assessment">Start Montréal review removal <i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
                 </article>
                 <article class="city-card" id="vancouver">
                     <span class="city-rank">#3 Canadian Metro</span>
                     <h3>Google Review Removal in Vancouver</h3>
                     <p>Vancouver businesses receive online specialist support for bad Google review removal, organized follow-up and straightforward updates.</p>
                     <p class="city-areas"><strong>Metro Vancouver:</strong> Vancouver, Burnaby, Richmond, Surrey, Coquitlam and North Vancouver.</p>
-                    <a href="#assessment">Start Vancouver review removal <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+                    <a href="#assessment">Start Vancouver review removal <i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
                 </article>
             </div>
             <p class="city-scope-note">Toronto, Montréal and Vancouver are Canada’s three largest census metropolitan areas according to the 2021 Census. They are service markets, not ReviewsBoost office locations. Online service remains available to business locations in every Canadian province and territory. <a href="https://www150.statcan.gc.ca/n1/pub/12-581-x/2022001/sec1-eng.htm" rel="external noreferrer">Statistics Canada population table</a>.</p>
@@ -640,7 +670,7 @@
                     <li><i class="fa-solid fa-circle-check"></i> No hidden service add-ons</li>
                     <li><i class="fa-solid fa-circle-check"></i> Human support throughout</li>
                 </ul>
-                <a class="btn btn-primary open-order" href="#assessment">Request an assessment <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+                <a class="btn btn-primary open-order" href="#assessment">Request an assessment <i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
             </div>
         </div>
     </section>
@@ -732,6 +762,9 @@
         var formQuantity = document.getElementById('formReviewQuantity');
         var decreaseQty = document.getElementById('decreaseQty');
         var increaseQty = document.getElementById('increaseQty');
+        var formDecreaseQty = document.getElementById('formDecreaseQty');
+        var formIncreaseQty = document.getElementById('formIncreaseQty');
+        var quantityPresets = document.querySelectorAll('.estimate-presets button');
         var upfrontTotal = document.getElementById('upfrontTotal');
         var successTotal = document.getElementById('successTotal');
         var selectedPlan = document.getElementById('selectedPlan');
@@ -753,8 +786,11 @@
             });
             if (count === selectedCount) return;
             selectedCount = count;
-            decreaseQty.disabled = count === 1;
-            increaseQty.disabled = count === 50;
+            decreaseQty.disabled = formDecreaseQty.disabled = count === 1;
+            increaseQty.disabled = formIncreaseQty.disabled = count === 50;
+            quantityPresets.forEach(function (button) {
+                button.setAttribute('aria-pressed', String(Number(button.dataset.reviewCount) === count));
+            });
             var upfront = count * 45;
             var success = count * 95;
             var total = money(upfront + success);
@@ -770,6 +806,15 @@
 
         decreaseQty.addEventListener('click', function () { updatePrice(selectedCount - 1); });
         increaseQty.addEventListener('click', function () { updatePrice(selectedCount + 1); });
+        function stepFormQuantity(step) {
+            updatePrice(selectedCount + step);
+            formQuantity.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+        formDecreaseQty.addEventListener('click', function () { stepFormQuantity(-1); });
+        formIncreaseQty.addEventListener('click', function () { stepFormQuantity(1); });
+        quantityPresets.forEach(function (button) {
+            button.addEventListener('click', function () { updatePrice(button.dataset.reviewCount); });
+        });
         [quantity, formQuantity].forEach(function (input) {
             input.addEventListener('input', function () {
                 var count = input.valueAsNumber;
@@ -787,12 +832,26 @@
             removalFormIntro.hidden = false;
             ReviewEnquiry.focus();
         });
+        var mobileAssessment = document.querySelector('.mobile-cta');
+        var mobileAssessmentArrow = mobileAssessment.querySelector('i');
+        var assessmentSection = document.getElementById('assessment');
+        var mobileShortcutLayout = window.matchMedia('(max-width: 620px)');
+        function updateMobileAssessmentArrow() {
+            if (!mobileShortcutLayout.matches) return;
+            var formIsAbove = assessmentSection.getBoundingClientRect().top < 0;
+            mobileAssessmentArrow.classList.toggle('fa-arrow-up', formIsAbove);
+            mobileAssessmentArrow.classList.toggle('fa-arrow-down', !formIsAbove);
+        }
         // Keep the phone shortcut out of the way while the assessment is visible.
         if ('IntersectionObserver' in window) {
             new IntersectionObserver(function (entries) {
-                document.querySelector('.mobile-cta').classList.toggle('is-assessing', entries[0].isIntersecting);
-            }).observe(document.getElementById('assessment'));
+                mobileAssessment.classList.toggle('is-assessing', entries[0].isIntersecting);
+                updateMobileAssessmentArrow();
+            }).observe(assessmentSection);
         }
+        window.addEventListener('resize', updateMobileAssessmentArrow);
+        window.addEventListener('pageshow', updateMobileAssessmentArrow);
+        updateMobileAssessmentArrow();
         document.addEventListener('keydown', function (event) {
             if (event.key !== 'Escape' || !navLinks.classList.contains('open')) return;
             closeMobileMenu();
@@ -867,6 +926,7 @@
         });
 
         window.addEventListener('scroll', function () {
+            updateMobileAssessmentArrow();
             navbar.classList.toggle('is-scrolled', window.scrollY > 20);
         }, {passive:true});
 

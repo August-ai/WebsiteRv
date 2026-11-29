@@ -42,6 +42,15 @@ const server=http.createServer((req,res)=>{
    assert.equal(await page.$('.press-mentions button'),null,'Press names have no separate playback button');
    assert.equal(await page.$eval('.press-track>[aria-hidden]',copy=>copy.getClientRects().length),0,'Reduced motion shows each publication once');
    assert.equal(await page.$$eval('[role="dialog"],.modal-overlay',e=>e.length),0,'Homepage form is part of the page');
+   assert.deepEqual(await page.$$eval('main a[href="#assessment"]',links=>{
+    const assessment=document.getElementById('assessment');
+    return links.filter(link=>{
+     const arrow=link.querySelector('.fa-arrow-down, .fa-arrow-up');
+     if(!arrow)return false;
+     const isBelow=Boolean(link.compareDocumentPosition(assessment)&Node.DOCUMENT_POSITION_FOLLOWING);
+     return !arrow.classList.contains(isBelow?'fa-arrow-down':'fa-arrow-up');
+    }).map(link=>link.textContent.trim());
+   }),[],'In-page assessment arrows point toward the form');
    if([1440,390].includes(width)){
     await page.evaluate(()=>document.activeElement?.blur());
     await page.screenshot({path:path.join(output,'hero-'+width+'.png')});
@@ -64,11 +73,13 @@ const server=http.createServer((req,res)=>{
    if(width===390){
     // Observe a fresh entry into the form after the prior focus and scroll checks.
     await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
-    await page.waitForFunction(()=>getComputedStyle(document.querySelector('.mobile-cta')).visibility==='visible');
+    await page.waitForFunction(()=>getComputedStyle(document.querySelector('.mobile-cta')).visibility==='visible'&&document.querySelector('.mobile-cta .fa-arrow-down'));
     await page.$eval('#assessment',e=>window.scrollTo({top:window.scrollY+e.getBoundingClientRect().top-82,behavior:'instant'}));
     await page.waitForFunction(()=>getComputedStyle(document.querySelector('.mobile-cta')).visibility==='hidden');
+    await page.evaluate(()=>window.scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'}));
+    await page.waitForFunction(()=>getComputedStyle(document.querySelector('.mobile-cta')).visibility==='visible'&&document.querySelector('.mobile-cta .fa-arrow-up'));
     await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
-    await page.waitForFunction(()=>getComputedStyle(document.querySelector('.mobile-cta')).visibility==='visible');
+    await page.waitForFunction(()=>getComputedStyle(document.querySelector('.mobile-cta')).visibility==='visible'&&document.querySelector('.mobile-cta .fa-arrow-down'));
     await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'no-preference'}]);
     await page.$eval('.press-mentions',section=>section.scrollIntoView({block:'center',behavior:'instant'}));
     await page.mouse.move(0,0);
@@ -140,7 +151,12 @@ const server=http.createServer((req,res)=>{
   }
   await page.$eval('#reviewQuantity',e=>e.scrollIntoView({block:'center',behavior:'instant'}));
   assert.equal(await page.$eval('#decreaseQty',e=>e.disabled),true);
-  assert.deepEqual(await page.$$eval('.calculator button',els=>els.map(el=>el.id)),['decreaseQty','increaseQty']);
+  assert.deepEqual(await page.$$eval('.calculator .quantity button',els=>els.map(el=>el.id)),['decreaseQty','increaseQty']);
+  await page.click('.estimate-presets [data-review-count="5"]');
+  assert.equal(await page.$eval('#formReviewQuantity',e=>e.value),'5');
+  assert.equal(await page.$eval('#combinedTotal',e=>e.textContent),'$700');
+  assert.equal(await page.$eval('.estimate-presets [data-review-count="5"]',e=>e.getAttribute('aria-pressed')),'true');
+  await page.click('.estimate-presets [data-review-count="1"]');
   for(let count=1;count<6;count++)await page.click('#increaseQty');
   await page.click('#decreaseQty');
   assert.equal(await page.$eval('#formReviewQuantity',e=>e.value),'5');
@@ -166,6 +182,18 @@ const server=http.createServer((req,res)=>{
   assert.equal(await page.$eval('#reviewQuantity',e=>e.value),'4');
   assert.equal(await page.$eval('[data-estimate="total"]',e=>e.textContent),'$560');
   assert.match(await page.$eval('#selectedPlan',e=>e.value),/\$180 upfront \+ \$95 per successfully removed review/);
+  await page.click('#formIncreaseQty');
+  assert.equal(await page.$eval('#formReviewQuantity',e=>e.value),'5');
+  assert.equal(await page.$eval('#reviewQuantity',e=>e.value),'5');
+  assert.equal(await page.$eval('#combinedTotal',e=>e.textContent),'$700');
+  assert.equal(await page.$eval('[data-estimate="total"]',e=>e.textContent),'$700');
+  assert.match(await page.$eval('#selectedPlan',e=>e.value),/\$225 upfront \+ \$95 per successfully removed review/);
+  await page.focus('#formDecreaseQty');await page.keyboard.press('Enter');
+  assert.equal(await page.$eval('#reviewQuantity',e=>e.value),'4');
+  for(const [count, button] of [[1,'formDecreaseQty'],[50,'formIncreaseQty']]){
+   await page.$eval('#formReviewQuantity',(e,value)=>{e.value=value;e.dispatchEvent(new Event('input',{bubbles:true}));},count);
+   assert.equal(await page.$eval('#'+button,e=>e.disabled),true);
+  }
   await page.goto(base+'google-review-removal-cost-canada.html',{waitUntil:'load'});
   const feeTotals=()=>page.$$eval('[data-cost="upfront"],[data-cost="success"],[data-cost="total"]',els=>els.map(e=>e.textContent));
   assert.deepEqual(await feeTotals(),['$135','$190','$325']);

@@ -148,7 +148,7 @@ function leadInputErrors(data, requireReviewCount) {
     categoryField.append(categoryLabel, category);
     var reason = field('reason');
     reason.required = false;
-    reason.placeholder = fr ? 'Ajoutez du contexte utile. Aucun document privé ni mot de passe.' : 'Add useful context. Keep private records and passwords out of this form.';
+    if (!inline) reason.placeholder = fr ? 'Ajoutez du contexte utile. Aucun document privé ni mot de passe.' : 'Add useful context. Keep private records and passwords out of this form.';
     form.querySelector('label[for="' + reason.id + '"]').textContent = fr ? 'Contexte supplémentaire (facultatif)' : 'Additional context (optional)';
     if (inline) {
       var optional = extras(stages[1], 'Add review details or a phone number (optional)', ['review_links', 'reason', 'phone_number']);
