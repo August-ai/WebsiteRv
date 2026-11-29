@@ -4,11 +4,13 @@ const form = document.getElementById('ratingCalculator');
 const result = document.getElementById('calculatorResult');
 const share = document.getElementById('shareCalculation');
 const shareStatus = document.getElementById('shareStatus');
+const policyHelp = document.getElementById('calculatorPolicyHelp');
 const controls = ['currentRating', 'reviewCount', 'targetRating', 'ratingSource', 'method'];
 const format = value => Number.isFinite(value) ? value.toLocaleString('en-CA') : 'no finite number';
 
 function calculate() {
   share.hidden = true;
+  policyHelp?.setAttribute('hidden', '');
   shareStatus.textContent = '';
   const headline = document.createElement('strong');
   const detail = document.createElement('span');
@@ -30,6 +32,7 @@ function calculate() {
       : 'The target requires the exact average to reach the entered value.';
     result.replaceChildren(headline, detail);
     share.hidden = false;
+    policyHelp?.removeAttribute('hidden');
     return true;
   } catch (error) {
     headline.textContent = 'Check the entries';
@@ -45,6 +48,7 @@ form.addEventListener('submit', event => {
 });
 form.addEventListener('input', () => {
   share.hidden = true;
+  policyHelp?.setAttribute('hidden', '');
   shareStatus.textContent = '';
   result.replaceChildren(Object.assign(document.createElement('span'), { textContent: 'Inputs changed. Calculate again to update your result.' }));
 });

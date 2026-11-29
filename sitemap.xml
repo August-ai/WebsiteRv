@@ -65,9 +65,10 @@
     <image:image><image:loc>https://reviewsboost.ca/dental-patient-choosing-clinic.webp</image:loc></image:image>
     <image:image><image:loc>https://reviewsboost.ca/dental-google-rating-comparison.webp</image:loc></image:image>
   </url>
+  <url><loc>https://reviewsboost.ca/google-review-wrong-business.html</loc><lastmod>2026-11-28</lastmod><image:image><image:loc>https://reviewsboost.ca/google-review-wrong-business-visual.webp</image:loc></image:image></url>
   <url><loc>https://reviewsboost.ca/one-star-google-review-no-text.html</loc><lastmod>2026-11-24</lastmod><image:image><image:loc>https://reviewsboost.ca/one-star-google-review-no-text-visual.webp</image:loc></image:image><image:image><image:loc>https://reviewsboost.ca/one-star-google-rating-equivalence.png</image:loc></image:image></url>
   <url><loc>https://reviewsboost.ca/google-review-removal-cost-canada.html</loc><lastmod>2026-11-24</lastmod><image:image><image:loc>https://reviewsboost.ca/google-review-removal-cost-canada-visual.webp</image:loc></image:image></url>
-  <url><loc>https://reviewsboost.ca/paid-google-review-removal.html</loc><lastmod>2026-11-27</lastmod><image:image><image:loc>https://reviewsboost.ca/paid-google-review-removal-visual.webp</image:loc></image:image></url>
+  <url><loc>https://reviewsboost.ca/paid-google-review-removal.html</loc><lastmod>2026-11-28</lastmod><image:image><image:loc>https://reviewsboost.ca/paid-google-review-removal-visual.webp</image:loc></image:image></url>
   <url>
     <loc>https://reviewsboost.ca/fake-review-statistics.html</loc>
     <lastmod>2026-11-19</lastmod>
@@ -93,7 +94,7 @@
   <url><loc>https://reviewsboost.ca/google-review-link-qr-code.html</loc><lastmod>2026-09-06</lastmod><image:image><image:loc>https://reviewsboost.ca/google-review-link-qr-code-visual.webp</image:loc></image:image></url>
   <url><loc>https://reviewsboost.ca/google-review-policy-canada.html</loc><lastmod>2026-09-13</lastmod><image:image><image:loc>https://reviewsboost.ca/google-review-policy-canada-visual.webp</image:loc></image:image></url>
   <url><loc>https://reviewsboost.ca/google-reviews-faq.html</loc><lastmod>2026-11-24</lastmod><image:image><image:loc>https://reviewsboost.ca/google-reviews-faq-visual.webp</image:loc></image:image></url>
-  <url><loc>https://reviewsboost.ca/google-review-calculator.html</loc><lastmod>2026-09-06</lastmod></url>
+  <url><loc>https://reviewsboost.ca/google-review-calculator.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://reviewsboost.ca/about.html</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://reviewsboost.ca/editorial-policy.html</loc><lastmod>2026-09-06</lastmod></url>
   <url><loc>https://reviewsboost.ca/privacy-policy.html</loc><lastmod>2026-11-21</lastmod></url>
@@ -101,7 +102,7 @@
   <url><loc>https://reviewsboost.ca/refund-policy.html</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://reviewsboost.ca/accessibility.html</loc><lastmod>2026-09-06</lastmod></url>
   <url><loc>https://reviewsboost.ca/google-review-removal-checker.html</loc><lastmod>2026-11-24</lastmod></url>
-  <url><loc>https://reviewsboost.ca/google-review-appeal-builder.html</loc><lastmod>2026-11-22</lastmod></url>
+  <url><loc>https://reviewsboost.ca/google-review-appeal-builder.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://reviewsboost.ca/google-fake-business-profile-statistics.html</loc><lastmod>2026-10-06</lastmod><image:image><image:loc>https://reviewsboost.ca/google-fake-business-profile-statistics-visual.webp</image:loc></image:image></url>
   <url>
     <loc>https://reviewsboost.ca/google-review-removal-time-study.html</loc>
