@@ -1,4 +1,6 @@
-// Set only after the UK enquiry destination and its privacy terms are confirmed.
-// Endpoint contract: HTTPS POST, URL-encoded form; JSON {"result":"success"}.
-// An empty endpoint keeps the site in download-only local preview mode.
-window.REVIEWRESOLVE_CONFIG = Object.freeze({ enquiryEndpoint: '' });
+// Set enquiryEndpoint to the public /exec URL from the ReviewResolve Apps Script deployment.
+// The web app confirms each saved lead with its request reference.
+// Leave empty to keep the download-only preview available until the web app is deployed.
+window.REVIEWRESOLVE_CONFIG = Object.freeze({
+  enquiryEndpoint: 'https://script.google.com/macros/s/AKfycbxmUfxt5J8wwFqKFNroIOl2QIXOBBNK_xLDTYyBtl54nVx7M2n4KexqTZErTGdPlrNY/exec'
+});

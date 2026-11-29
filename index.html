@@ -346,7 +346,7 @@
 <noscript><link rel="stylesheet" href="enquiry-flow.css?v=20261123-contact-form"></noscript>
 <link rel="stylesheet" href="legal-notice.css">
 <script src="submission-terms.js" defer></script>
-<link rel="stylesheet" href="home.css?v=20261128-calculator-breakdown-fill">
+<link rel="stylesheet" href="home.css?v=20261128-estimate-layout">
 <script src="form-submission.js?v=20261108-backend" defer></script>
 <script src="enquiry-flow.js?v=20261128-compact-context" defer></script>
 </head>
@@ -459,37 +459,33 @@
             <div class="calculator" id="review-count" role="group" aria-labelledby="estimate-title">
                 <div class="estimate-head"><h3 id="estimate-title">Build your estimate</h3><span>CAD</span></div>
                 <div class="estimate-body">
-                    <label for="reviewQuantity">How many reviews?</label>
                     <div class="estimate-selection">
+                        <div>
+                            <label for="reviewQuantity">How many reviews?</label>
+                            <p class="quantity-hint" id="quantity-help">Choose between 1 and 50.</p>
+                        </div>
                         <div class="quantity">
                             <button type="button" id="decreaseQty" aria-label="Remove one review" disabled>&minus;</button>
                             <input type="number" id="reviewQuantity" value="1" min="1" max="50" inputmode="numeric" aria-describedby="quantity-help">
                             <button type="button" id="increaseQty" aria-label="Add one review">+</button>
                         </div>
-                        <p class="quantity-hint" id="quantity-help">1–50 reviews</p>
                     </div>
-                    <div class="estimate-presets" role="group" aria-label="Common review quantities">
-                        <button type="button" data-review-count="1" aria-pressed="true">1 review</button>
-                        <button type="button" data-review-count="3" aria-pressed="false">3 reviews</button>
-                        <button type="button" data-review-count="5" aria-pressed="false">5 reviews</button>
-                        <button type="button" data-review-count="10" aria-pressed="false">10 reviews</button>
-                    </div>
-                    <div class="estimate-breakdown" role="status">
+                    <div role="status">
                         <div class="total-row">
-                            <span class="estimate-line-label">Upfront fee<span class="estimate-line-detail">$45 per review you approve</span></span>
+                            <span>Upfront</span>
                             <strong id="upfrontTotal">$45.00</strong>
                         </div>
                         <div class="total-row">
-                            <span class="estimate-line-label">Success fees if all are removed<span class="estimate-line-detail">$95 per review removed</span></span>
+                            <span>Success fees if all are removed</span>
                             <strong id="successTotal">$95.00</strong>
                         </div>
                         <div class="total-row fee-total">
-                            <span class="estimate-line-label">Total if all are removed</span>
+                            <span>Total if all are removed</span>
                             <strong id="combinedTotal">$140</strong>
                         </div>
                     </div>
                     <a class="btn btn-primary open-order" href="#assessment">Get my free assessment <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
-                    <p class="estimate-note">Fees in CAD before applicable taxes. No payment to enquire.</p>
+                    <p class="estimate-note">No payment now. Success fees apply only to reviews that are removed.</p>
                 </div>
             </div>
         </div>
@@ -750,7 +746,7 @@
 </footer>
 
 <div class="mobile-cta">
-    <a class="btn btn-primary" href="#assessment" data-measurement-location="mobile">Get a free assessment <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+    <a class="btn btn-primary" href="#assessment" data-measurement-location="mobile">Get a free assessment <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
 </div>
 
 <script>
@@ -764,7 +760,6 @@
         var increaseQty = document.getElementById('increaseQty');
         var formDecreaseQty = document.getElementById('formDecreaseQty');
         var formIncreaseQty = document.getElementById('formIncreaseQty');
-        var quantityPresets = document.querySelectorAll('.estimate-presets button');
         var upfrontTotal = document.getElementById('upfrontTotal');
         var successTotal = document.getElementById('successTotal');
         var selectedPlan = document.getElementById('selectedPlan');
@@ -788,9 +783,6 @@
             selectedCount = count;
             decreaseQty.disabled = formDecreaseQty.disabled = count === 1;
             increaseQty.disabled = formIncreaseQty.disabled = count === 50;
-            quantityPresets.forEach(function (button) {
-                button.setAttribute('aria-pressed', String(Number(button.dataset.reviewCount) === count));
-            });
             var upfront = count * 45;
             var success = count * 95;
             var total = money(upfront + success);
@@ -812,9 +804,6 @@
         }
         formDecreaseQty.addEventListener('click', function () { stepFormQuantity(-1); });
         formIncreaseQty.addEventListener('click', function () { stepFormQuantity(1); });
-        quantityPresets.forEach(function (button) {
-            button.addEventListener('click', function () { updatePrice(button.dataset.reviewCount); });
-        });
         [quantity, formQuantity].forEach(function (input) {
             input.addEventListener('input', function () {
                 var count = input.valueAsNumber;
@@ -838,9 +827,10 @@
         var mobileShortcutLayout = window.matchMedia('(max-width: 620px)');
         function updateMobileAssessmentArrow() {
             if (!mobileShortcutLayout.matches) return;
-            var formIsAbove = assessmentSection.getBoundingClientRect().top < 0;
-            mobileAssessmentArrow.classList.toggle('fa-arrow-up', formIsAbove);
-            mobileAssessmentArrow.classList.toggle('fa-arrow-down', !formIsAbove);
+            var direction = assessmentSection.getBoundingClientRect().top < 0 ? 'fa-arrow-up' : 'fa-arrow-down';
+            if (mobileAssessmentArrow.classList.contains(direction)) return;
+            mobileAssessmentArrow.classList.remove('fa-arrow-right', 'fa-arrow-up', 'fa-arrow-down');
+            mobileAssessmentArrow.classList.add(direction);
         }
         // Keep the phone shortcut out of the way while the assessment is visible.
         if ('IntersectionObserver' in window) {

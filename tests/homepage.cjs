@@ -74,8 +74,7 @@ const server=http.createServer((req,res)=>{
     // Observe a fresh entry into the form after the prior focus and scroll checks.
     await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
     await page.waitForFunction(()=>getComputedStyle(document.querySelector('.mobile-cta')).visibility==='visible'&&document.querySelector('.mobile-cta .fa-arrow-down'));
-    await page.$eval('#assessment',e=>window.scrollTo({top:window.scrollY+e.getBoundingClientRect().top-82,behavior:'instant'}));
-    await page.waitForFunction(()=>getComputedStyle(document.querySelector('.mobile-cta')).visibility==='hidden');
+    // Jump over the entire form; the intersection observer may see no change.
     await page.evaluate(()=>window.scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'}));
     await page.waitForFunction(()=>getComputedStyle(document.querySelector('.mobile-cta')).visibility==='visible'&&document.querySelector('.mobile-cta .fa-arrow-up'));
     await page.setViewport({width:621,height:844});
@@ -83,6 +82,8 @@ const server=http.createServer((req,res)=>{
     await page.setViewport({width:620,height:844});
     await page.waitForFunction(()=>getComputedStyle(document.querySelector('.mobile-cta')).visibility==='visible'&&document.querySelector('.mobile-cta .fa-arrow-up'));
     await page.setViewport({width:390,height:844});
+    await page.$eval('#assessment',e=>window.scrollTo({top:window.scrollY+e.getBoundingClientRect().top-82,behavior:'instant'}));
+    await page.waitForFunction(()=>getComputedStyle(document.querySelector('.mobile-cta')).visibility==='hidden');
     await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
     await page.waitForFunction(()=>getComputedStyle(document.querySelector('.mobile-cta')).visibility==='visible'&&document.querySelector('.mobile-cta .fa-arrow-down'));
     await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'no-preference'}]);
@@ -157,14 +158,10 @@ const server=http.createServer((req,res)=>{
   await page.$eval('#reviewQuantity',e=>e.scrollIntoView({block:'center',behavior:'instant'}));
   assert.equal(await page.$eval('#decreaseQty',e=>e.disabled),true);
   assert.deepEqual(await page.$$eval('.calculator .quantity button',els=>els.map(el=>el.id)),['decreaseQty','increaseQty']);
-  await page.click('.estimate-presets [data-review-count="5"]');
-  assert.equal(await page.$eval('#formReviewQuantity',e=>e.value),'5');
-  assert.equal(await page.$eval('#combinedTotal',e=>e.textContent),'$700');
-  assert.equal(await page.$eval('.estimate-presets [data-review-count="5"]',e=>e.getAttribute('aria-pressed')),'true');
-  await page.click('.estimate-presets [data-review-count="1"]');
   for(let count=1;count<6;count++)await page.click('#increaseQty');
   await page.click('#decreaseQty');
   assert.equal(await page.$eval('#formReviewQuantity',e=>e.value),'5');
+  assert.equal(await page.$eval('#combinedTotal',e=>e.textContent),'$700');
   await page.click('#increaseQty');
   assert.equal(await page.$eval('#reviewQuantity',e=>e.value),'6');
   await page.focus('#reviewQuantity');
@@ -250,6 +247,7 @@ const server=http.createServer((req,res)=>{
   assert.deepEqual(await feeTotals(),['$135','$190','$325']);
   assert.match(await page.$eval('#fee-calculator noscript',e=>e.textContent),/CAD \$325/);
   await page.goto(base,{waitUntil:'load'});assert.ok(await page.$eval('noscript .no-script-request',e=>e.getClientRects().length>0));
+  assert.ok(await page.$('.mobile-cta .fa-arrow-right'),'Without JavaScript the floating CTA keeps a forward arrow');
   assert.match(await page.$eval('noscript .turnstile-noscript',e=>e.textContent),/Enable JavaScript to complete the security check/);
   assert.equal(await page.$eval('#submitButton',button=>button.disabled),true,'Secure submission requires JavaScript');
   assert.doesNotMatch(await page.$eval('#removalForm',e=>e.textContent),/You can send this form without JavaScript/);

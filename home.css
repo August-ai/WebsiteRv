@@ -57,22 +57,14 @@
 .home-page .fee-examples .fee-scenarios h3{font-size:16px;font-weight:500}
 .home-page .fee-examples .fee-scenarios dl{font-size:12px;gap:12px}
 .home-page .fee-examples .fee-scenarios p{font-size:12px}
-.home-page .calculator{--estimate-amount-inset:16px;display:block;min-width:0;width:100%;max-width:550px;justify-self:center;padding:0;border:1px solid #e4dcd9;border-top:4px solid var(--red);border-radius:12px;background:#fff;color:var(--navy);overflow:hidden;box-shadow:0 14px 36px #16223b09}
-.home-page .estimate-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-    margin: 0 30px;
-    padding: 26px 0 20px;
-    border-bottom: 1px solid #e5dedc;
-}
-.home-page .estimate-head h3{font:500 22px/1.4 'Merriweather',Georgia,serif;letter-spacing:-.025em}
-.home-page .estimate-head>span{flex-shrink:0;color:#5d6170;font-size:12px;letter-spacing:.06em}
-.home-page .estimate-body{padding:24px 30px 27px}
-.home-page .estimate-selection{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}
-.home-page .calculator label{display:block;margin:0;color:var(--navy);font-size:15px;letter-spacing:0;text-transform:none;font-weight:700}
-.home-page .quantity-hint{color:#686470;font-size:13px;line-height:1.5}
+.home-page .calculator{display:block;min-width:0;width:100%;max-width:490px;justify-self:end;padding:0;border:1px solid #e4dcd9;border-top:4px solid var(--red);border-radius:12px;background:#fff;color:var(--navy);overflow:hidden;box-shadow:0 14px 36px #16223b09}
+.home-page .estimate-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0 30px;padding:25px 0 22px;border-bottom:1px solid #eee7e5}
+.home-page .estimate-head h3{font:500 21px/1.4 'Merriweather',Georgia,serif;letter-spacing:-.025em}
+.home-page .estimate-head>span{flex-shrink:0;padding:5px 8px;border-radius:4px;background:#f4f3f5;font-size:11px;letter-spacing:.06em;color:#5d6170}
+.home-page .estimate-body{padding:24px 30px 26px}
+.home-page .estimate-selection{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:12px}
+.home-page .calculator label{display:block;margin:0;color:var(--navy);font-size:14px;letter-spacing:0;text-transform:none;font-weight:500}
+.home-page .quantity-hint{color:#686470;font-size:12px;line-height:1.5;margin-top:5px}
 .home-page .calculator .quantity{flex:0 0 156px;gap:0;margin:0;grid-template-columns:44px minmax(0,1fr) 44px;border:1px solid #cec6c7;border-radius:6px;overflow:hidden}
 .home-page .calculator .quantity button{height:48px;border:0;border-radius:0;background:#faf6f5;color:var(--navy);font-size:22px}
 .home-page .calculator .quantity button:hover:not(:disabled){background:#ffe9e7;color:var(--red-dark)}
@@ -80,52 +72,14 @@
 .home-page .calculator .quantity input{height:48px;border:0;border-inline:1px solid #e8e0df;border-radius:0;font-size:21px;font-weight:500;appearance:textfield;-moz-appearance:textfield}
 .home-page .calculator .quantity input::-webkit-inner-spin-button{appearance:none;margin:0}
 .home-page .calculator .quantity :focus-visible{outline:2px solid var(--red-dark);outline-offset:-3px}
-.home-page .estimate-presets {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(max-content, 1fr));
-    gap: 8px;
-    margin: 12px 0 22px;
-}
-.home-page .estimate-presets button {
-    min-height: 38px;
-    padding: 5px 2px;
-    border: 1px solid #ded5d3;
-    border-radius: 4px;
-    background: #fff;
-    color: var(--navy);
-    font: 500 13px/1.3 'Lato', Arial, sans-serif;
-    white-space: nowrap;
-    cursor: pointer;
-}
-.home-page .estimate-presets button:hover,
-.home-page .estimate-presets button[aria-pressed="true"] {
-    border-color: var(--red-dark);
-    background: #fff2f1;
-    color: var(--red-dark);
-}
-.home-page .estimate-breakdown {
-    margin-bottom: 20px;
-    padding: 4px var(--estimate-amount-inset);
-    border-radius: 5px;
-    background: #f8f3f2;
-}
-.home-page .calculator .total-row {
-    gap: 18px;
-    min-height: 64px;
-    padding: 12px 0;
-    border: 0;
-    color: var(--navy);
-    font-size: 14px;
-    line-height: 1.45;
-}
-.home-page .estimate-line-label{font-weight:700}
-.home-page .estimate-line-detail{display:block;margin-top:3px;color:#625d64;font-size:12.5px;font-weight:400}
-.home-page .calculator .total-row strong{flex-shrink:0;color:var(--navy);font:700 23px/1.3 'Lato',Arial,sans-serif;font-variant-numeric:tabular-nums}
-.home-page .calculator .fee-total{min-height:65px;border-top:1px solid #e0d6d4}
-.home-page .calculator .fee-total strong{color:var(--red-dark);font-size:29px;letter-spacing:-.035em}
+.home-page .calculator .total-row{gap:18px;padding:15px 0;border-color:#eee7e5;color:#434753;font-size:14px;line-height:1.45}
+.home-page .calculator .total-row:not(.fee-total){min-height:78px}
+.home-page .calculator .total-row strong{flex-shrink:0;color:var(--navy);font:700 24px/1.3 'Lato',Arial,sans-serif;font-variant-numeric:tabular-nums}
+.home-page .calculator .fee-total{margin:10px 0 20px;padding:19px 16px;border:0;border-radius:6px;background:#f6f2f1;color:var(--navy);font-size:13px;font-weight:500}
+.home-page .calculator .fee-total strong{color:var(--red-dark);font-size:32px;letter-spacing:-.035em}
 .home-page #pricing .btn,.home-page #assessment .btn{min-height:50px;font-weight:500;box-shadow:none;transition:background .15s}
 .home-page #pricing .btn:hover,.home-page #assessment .btn:hover{transform:none}
-.home-page .calculator .btn{justify-content:center;width:100%;padding:15px 19px;font-size:14px}
+.home-page .calculator .btn{justify-content:space-between;width:100%;padding:15px 19px;font-size:14px}
 .home-page .estimate-note{margin:14px 0 0;color:#736a70;text-align:center;font-size:12px;line-height:1.6}
 .home-page .assessment-section{padding:66px 0 72px;background:var(--navy);color:#fff}
 .home-page .assessment-heading{display:flex;align-items:end;justify-content:space-between;gap:48px;margin-bottom:30px}
@@ -227,6 +181,7 @@
  .home-page .pricing-copy .section-title{font-size:36px}
  .home-page .pricing-copy .section-sub{max-width:540px}
  .home-page .service-fees{max-width:540px}
+ .home-page .calculator{justify-self:center}
  .home-page .estimate-selection{flex-wrap:nowrap}
  .home-page .assessment-section{padding:44px 0 48px}
  .home-page .assessment-heading{display:block;margin-bottom:24px}
@@ -243,12 +198,11 @@
  .home-page .service-fees span,.home-page .service-fees p{font-size:12px}
  .home-page .estimate-head{margin-inline:20px}
  .home-page .estimate-head h3{font-size:19px}
- .home-page .estimate-body{padding:23px 20px}
+ .home-page .estimate-body{padding:21px 20px}
  .home-page .estimate-selection{gap:15px}
  .home-page .calculator .quantity{flex-basis:140px}
- .home-page .estimate-presets{gap:5px}
  .home-page .calculator .total-row{font-size:13px;gap:12px}
- .home-page .calculator{--estimate-amount-inset:12px}
+ .home-page .calculator .fee-total{padding-inline:12px}
  .home-page .calculator .btn{padding-inline:14px;font-size:13px}
  .home-page .inline-assessment-card{padding:24px 20px}
  .home-page .inline-assessment-card .form-row,.home-page .inline-assessment-card .enquiry-grid[role=group]{grid-template-columns:minmax(0,1fr)}
@@ -256,16 +210,14 @@
  .home-page .assessment-next{padding:0 4px}
 }
 @media(max-width:360px){
- .home-page .calculator .quantity{flex-basis:132px}
- .home-page .estimate-presets button{font-size:12px}
+ .home-page .estimate-selection{align-items:start;flex-direction:column}
+ .home-page .calculator .quantity{flex-basis:auto;width:100%}
  .home-page .service-fees>div+div{padding-left:15px}
  .home-page .inline-assessment-card{padding-inline:17px}
 }
 @media(max-width:319px){
- .home-page .calculator{--estimate-amount-inset:8px}
  .home-page .estimate-head{margin-inline:14px}
  .home-page .estimate-body{padding-inline:14px}
- .home-page .estimate-presets{grid-template-columns:repeat(2,minmax(0,1fr))}
  .home-page .calculator .total-row{gap:8px}
 }
 
