@@ -78,7 +78,7 @@ form?.addEventListener('submit', async event => {
       `Email: ${detail('email_address')}`,
       `Phone: ${detail('phone_number')}`,
       `Number of reviews: ${count}`,
-      `Public link: ${detail('review_url')}`,
+      `Google profile link or business details: ${detail('review_url')}`,
       '',
       `Review concern: ${detail('concern_category')}`,
       `Review links:\n${detail('review_links')}`,

@@ -153,8 +153,8 @@
           <label>Email address <span>*</span>
             <input type="email" name="email_address" autocomplete="email" maxlength="254" required>
           </label>
-          <label>Public Google profile or review link <span class="optional">(optional)</span>
-            <input name="review_url" type="url" placeholder="https://maps.app.goo.gl/" maxlength="2000">
+          <label>Google profile link or business details <span class="optional">(optional)</span>
+            <input name="review_url" type="text" placeholder="Google profile link or business location" maxlength="2000">
           </label>
           <div class="assessment-count">
             <label for="form-count">Number of reviews <span>*</span></label>
@@ -180,10 +180,11 @@
                 </select>
               </label>
               <label>Review links <span class="optional">(optional)</span>
-                <textarea name="review_links" rows="2" maxlength="4000" placeholder="Paste one public Google review link per line."></textarea>
+                <textarea name="review_links" rows="2" maxlength="4000" placeholder="Paste one review link per line, if available." aria-describedby="review-links-help"></textarea>
+                <small class="option-help" id="review-links-help">If you don’t have a link, use Additional context to tell us how to find the review.</small>
               </label>
               <label>Additional context <span class="optional">(optional)</span>
-                <textarea name="reason" rows="3" maxlength="5000" placeholder="Tell us what concerns you about the review."></textarea>
+                <textarea name="reason" rows="3" maxlength="5000" placeholder="Describe what happened."></textarea>
               </label>
               <label>Phone <span class="optional">(optional)</span>
                 <input type="tel" name="phone_number" autocomplete="tel" maxlength="50">

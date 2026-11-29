@@ -23,7 +23,7 @@ Preview: http://127.0.0.1:4187/. Build output: `dist/`. You can also open `index
 
 ## Enquiry delivery
 
-The assessment form sends enquiries to a dedicated Google Apps Script web app. The web app records each enquiry on the `Leads` tab of the bound spreadsheet. Columns A to H are Received time (UTC), Service + number of reviews, Name, Business name, Email, Business link, Review link, and Additional context. A retry of the same submission keeps the same request reference and writes one row.
+The assessment form sends enquiries to a dedicated Google Apps Script web app. The web app records each enquiry on the `Leads` tab of the bound spreadsheet. Columns A to H are Received time (Toronto), Service + number of reviews, Name, Business name, Email, Business link, Review link, and Additional context. The Business link column can contain a link or plain-text business details. A retry of the same submission keeps the same request reference and writes one row.
 
 1. Open [ReviewResolve UK Leads](https://docs.google.com/spreadsheets/d/1EuCL171-xTixbFXiMRtgl4LXT1NNa_-xOrc-k5wnJi4/edit) and choose **Extensions → Apps Script**.
 2. Paste `apps-script/Code.gs` into `Code.gs`. In **Project Settings**, enable **Show "appsscript.json" manifest file in editor**, then replace its contents with `apps-script/appsscript.json`.
