@@ -78,6 +78,11 @@ const server=http.createServer((req,res)=>{
     await page.waitForFunction(()=>getComputedStyle(document.querySelector('.mobile-cta')).visibility==='hidden');
     await page.evaluate(()=>window.scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'}));
     await page.waitForFunction(()=>getComputedStyle(document.querySelector('.mobile-cta')).visibility==='visible'&&document.querySelector('.mobile-cta .fa-arrow-up'));
+    await page.setViewport({width:621,height:844});
+    assert.equal(await page.$eval('.mobile-cta',cta=>getComputedStyle(cta).display),'none');
+    await page.setViewport({width:620,height:844});
+    await page.waitForFunction(()=>getComputedStyle(document.querySelector('.mobile-cta')).visibility==='visible'&&document.querySelector('.mobile-cta .fa-arrow-up'));
+    await page.setViewport({width:390,height:844});
     await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
     await page.waitForFunction(()=>getComputedStyle(document.querySelector('.mobile-cta')).visibility==='visible'&&document.querySelector('.mobile-cta .fa-arrow-down'));
     await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'no-preference'}]);
