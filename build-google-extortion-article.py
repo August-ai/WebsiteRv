@@ -114,25 +114,39 @@ if not re.search(marker,blog):
     section=blog.index('aria-labelledby="tools-and-answers"');point=blog.index('<article class="card">',section);blog=blog[:point]+card+'\n'+blog[point:]
 def update_schema(match):
     schema=json.loads(match[1])
+    previous=json.dumps(schema)
     for node in schema.get('@graph',[]):
         if node.get('@type')=='CollectionPage':node['dateModified']=max(DATE,node.get('dateModified',DATE))
         if node.get('@type')=='ItemList':
             items=node.get('itemListElement',[])
-            items=[item for item in items if item.get('url')!=URL and item.get('item')!=URL]
+            if any(item.get('url')==URL or item.get('item')==URL for item in items):
+                continue
             items.insert(0,{'@type':'ListItem','position':1,'name':H1,'url':URL})
             for position,item in enumerate(items,1):item['position']=position
             node['itemListElement']=items
             if 'numberOfItems' in node:node['numberOfItems']=len(items)
+    if json.dumps(schema)==previous:
+        return match[0]
     return '<script type="application/ld+json">'+json.dumps(schema,ensure_ascii=False).replace('<',chr(92)+'u003c')+'</script>'
 blog=re.sub(r'<script type="application/ld\+json">([\s\S]*?)</script>',update_schema,blog)
-blog_path.write_text(blog,encoding='utf-8')
+if blog!=blog_path.read_text(encoding='utf-8'):
+    blog_path.write_text(blog,encoding='utf-8')
 
 sitemap_path=ROOT/'sitemap.xml';sitemap=sitemap_path.read_text(encoding='utf-8')
 sitemap=re.sub(r'(<loc>https://reviewsboost\.ca/blog\.html</loc>\s*<lastmod>)(\d{4}-\d{2}-\d{2})',lambda m:m[1]+max(DATE,m[2]),sitemap)
 entry='<url><loc>'+URL+'</loc><lastmod>'+DATE+'</lastmod>'+''.join('<image:image><image:loc>https://reviewsboost.ca/'+name+'.png</image:loc></image:image>' for name,_ in figures)+'</url>'
 pattern=r'<url>\s*<loc>'+re.escape(URL)+r'</loc>[\s\S]*?</url>'
-sitemap=re.sub(pattern,lambda _:entry,sitemap,count=1) if re.search(pattern,sitemap) else sitemap.replace('</urlset>','  '+entry+'\n</urlset>')
-sitemap_path.write_text(sitemap,encoding='utf-8')
+def update_entry(match):
+    # Preserve later artwork and dates added by the site's publication tools.
+    current=match[0]
+    for name,_ in figures:
+        loc='https://reviewsboost.ca/'+name+'.png'
+        if '<image:loc>'+loc+'</image:loc>' not in current:
+            current=current.replace('</url>','<image:image><image:loc>'+loc+'</image:loc></image:image></url>')
+    return re.sub(r'(<lastmod>)([0-9-]+)',lambda m:m[1]+max(DATE,m[2]),current,count=1)
+sitemap=re.sub(pattern,update_entry,sitemap,count=1) if re.search(pattern,sitemap) else sitemap.replace('</urlset>','  '+entry+'\n</urlset>')
+if sitemap!=sitemap_path.read_text(encoding='utf-8'):
+    sitemap_path.write_text(sitemap,encoding='utf-8')
 feed_path=ROOT/'feed.xml';feed=feed_path.read_text(encoding='utf-8');pubdate='Fri, 13 Nov 2026 00:00:00 -0500'
 item=f'<item><title>{esc(H1)}</title><link>{URL}</link><guid isPermaLink="true">{URL}</guid><pubDate>{pubdate}</pubDate><description>{esc(DESC)}</description></item>'
 if URL not in feed:
@@ -140,5 +154,5 @@ if URL not in feed:
     feed=re.sub(r'<lastBuildDate>([^<]+)</lastBuildDate>',
                 lambda m: '<lastBuildDate>'+pubdate+'</lastBuildDate>'
                 if parsedate_to_datetime(m[1])<parsedate_to_datetime(pubdate) else m[0],feed,count=1)
-feed_path.write_text(feed,encoding='utf-8')
+    feed_path.write_text(feed,encoding='utf-8')
 print('Built article, existing blog-grid card/ItemList, RSS and image-sitemap discovery. Homepage and existing posts unchanged.')

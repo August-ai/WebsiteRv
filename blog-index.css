@@ -19,6 +19,33 @@
 
 .journal-hero .lede { margin: 0; }
 
+.playbook-routes {
+  display: grid;
+  max-width: 32rem;
+  margin-top: 22px;
+  border-top: 1px solid #b8c9d9;
+}
+.playbook-routes a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 46px;
+  padding: 9px 4px;
+  border-bottom: 1px solid #b8c9d9;
+  color: var(--navy);
+  text-decoration: none;
+}
+.playbook-routes a:hover { color: var(--blue-dark); text-decoration: underline; }
+.playbook-routes span { color: var(--blue-dark); }
+.journal-collection[id] { scroll-margin-top: 84px; }
+.playbook-intro { max-width: 69ch; margin: 0 0 8px; }
+.playbook-action { margin: 0 0 20px; }
+@media (max-width: 560px) {
+  .journal-collection[id] { scroll-margin-top: 16px; }
+}
+
+
 .journal-feature {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);

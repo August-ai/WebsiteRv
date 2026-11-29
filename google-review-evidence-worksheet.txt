@@ -1,5 +1,5 @@
 GOOGLE REVIEW EVIDENCE WORKSHEET
-ReviewsBoost | Version 1.0 | September 5, 2026
+ReviewsBoost | Version 1.1 | November 28, 2026
 https://reviewsboost.ca/google-review-removal-checker.html
 
 Use one worksheet per review. This is a preparation aid, not a submitted report.
@@ -34,6 +34,13 @@ the previous decision and the evidence it may have missed.]
 
 NEXT ACTION AND DATE
 [Action, owner, date]
+
+SHIFT HANDOFF FOR A CLUSTER OF REVIEWS (if relevant)
+Branch and shift: [Branch / shift / time zone]
+Related public post: [URL and time first seen, if any]
+Known connection: [What connects THIS review to that post? Mark unknown if unclear.]
+Action taken: [Referred to service lead / reported / waiting for evidence / other]
+Handoff: [Outgoing role / incoming role / next check date and time]
 
 Official reporting and appeal guidance:
 https://support.google.com/business/answer/4596773

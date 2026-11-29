@@ -159,7 +159,7 @@ const server=http.createServer((req,res)=>{
   assert.equal(await page.$eval('#increaseQty',e=>e.disabled),true);
   await page.focus('#reviewQuantity');
   await page.keyboard.down('Control');await page.keyboard.press('a');await page.keyboard.up('Control');await page.keyboard.type('3');
-  assert.equal(await page.$eval('#combinedTotal',e=>e.textContent),'$420');assert.equal(await page.$eval('#upfrontTotal',e=>e.textContent),'$135');assert.equal(await page.$eval('#successTotal',e=>e.textContent),'$285');
+  assert.equal(await page.$eval('#combinedTotal',e=>e.textContent),'$420');assert.equal(await page.$eval('#upfrontTotal',e=>e.textContent),'$135.00');assert.equal(await page.$eval('#successTotal',e=>e.textContent),'$285.00');
   assert.equal(await page.$eval('#formReviewQuantity',e=>e.value),'3');
   assert.equal(await page.$eval('[data-estimate="total"]',e=>e.textContent),'$420');
   await page.$eval('#formReviewQuantity',e=>{e.value=4;e.dispatchEvent(new Event('input',{bubbles:true}));});

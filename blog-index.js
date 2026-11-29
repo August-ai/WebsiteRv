@@ -31,11 +31,17 @@
 
   search.closest('[role="search"]').hidden = false;
   search.addEventListener('input', filterArticles);
-  document.querySelector('.journal-topics').addEventListener('click', event => {
-    if (event.target.closest('a') && search.value) {
-      search.value = '';
-      filterArticles();
-    }
-  });
+  function clearSearch() {
+    if (!search.value) return;
+    search.value = '';
+    filterArticles();
+  }
+
+  // Restore hidden groups before the browser follows a section link.
+  for (const menu of document.querySelectorAll('.playbook-routes, .journal-topics')) {
+    menu.addEventListener('click', event => {
+      if (event.target.closest('a[href^="#"]')) clearSearch();
+    });
+  }
   filterArticles();
 })();
