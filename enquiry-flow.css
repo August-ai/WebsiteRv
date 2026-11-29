@@ -7,7 +7,8 @@
 .fee-scenarios dt { margin: 0; }
 .fee-scenarios dd { margin: 0; font-weight: 500; text-align: right; }
 .fee-scenarios p { margin: 15px 0 0; font-size: 13px; line-height: 1.65; }
-.fee-scenarios a, .enquiry-note a { color: #164f8c; text-decoration: underline; }
+.fee-scenarios a, .enquiry-note a { color: #164f8c; font-weight: 500; text-decoration: none; }
+.fee-scenarios a:hover, .enquiry-note a:hover { color: #033d75; }
 .enquiry-form [hidden] { display: none !important; }
 .enquiry-progress { display: flex; gap: 16px; margin: 0 0 20px; padding: 0; list-style: none; counter-reset: enquiry-step; }
 .enquiry-progress li { flex: 1; padding: 10px 0; border-bottom: 3px solid #dce2e9; color: #596577; font-size: 13px; }
@@ -62,5 +63,6 @@ body[data-platform] #request.platform-modal { background: rgba(11, 15, 24, .67);
 .enquiry-security[hidden]{display:none!important}
 .enquiry-challenge{max-width:100%;outline-offset:4px}
 .enquiry-security-status{margin:8px 0 4px;font-size:13px;line-height:1.5;color:#52606c}
-.enquiry-security-retry{font:inherit;font-size:13px;padding:8px 0;border:0;background:none;color:#0568c0;text-decoration:underline;cursor:pointer}
+.enquiry-security-retry{font:inherit;font-size:13px;font-weight:600;min-height:44px;padding:8px 0;border:0;background:none;color:#0568c0;cursor:pointer}
+.enquiry-security-retry:hover{color:#033d75}
 .enquiry-security-retry[hidden]{display:none!important}

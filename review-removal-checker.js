@@ -65,8 +65,88 @@
   const questions = globalThis.ReviewsBoostCaseQuestions;
   const maximumQuestions = 2;
   const reporting = 'https://support.google.com/business/answer/4596773';
+  const reviewsTool = 'https://support.google.com/business/workflow/9945796';
   const extortion = 'https://support.google.com/business/answer/16404809';
+  const mediaReporting = 'https://support.google.com/business/answer/6130451';
+  const responding = 'https://support.google.com/business/answer/3474050';
+  const concernAdvice = {
+    fake: {
+      title: 'Check whether the review describes a genuine experience',
+      evidence: 'Look for a specific date, location or service claim you can check. A missing customer record alone does not establish who interacted with the business.'
+    },
+    wrong: {
+      title: 'Compare the review with the correct business or branch',
+      evidence: 'Keep the link to the listing, the disputed passage and a dated record showing the correct address or services. Note where the described experience actually took place if you can verify it.'
+    },
+    duplicates: {
+      title: 'Record the pattern across the reviews',
+      evidence: 'Save each review link and posting date, then point out any matching or unusually similar wording. Similar ratings alone do not establish coordination.'
+    },
+    incentive: {
+      title: 'Preserve evidence of the review incentive',
+      evidence: 'Save the original offer or message, its date and which review it appears to be tied to. Leave unrelated customer details out of the report.'
+    },
+    conflict: {
+      title: 'Document the potential conflict of interest',
+      evidence: policies.conflict.next
+    },
+    privacy: {
+      title: 'Identify the private information without repeating it',
+      evidence: policies.privacy.next
+    },
+    harassment: {
+      title: 'Document the specific threat or harassment',
+      evidence: policies.harassment.next
+    },
+    offensive: {
+      title: 'Identify the offensive content in context',
+      evidence: 'Record the precise words and who or what they refer to. Check Google’s rules on offensive content and profanity. A blunt complaint or low rating alone does not establish a policy issue.'
+    },
+    extortion: {
+      title: 'Save the demand and the reviews it refers to',
+      evidence: policies.extortion.next
+    },
+    spam: {
+      title: 'Record the promotion or unrelated content',
+      evidence: policies.spam.next
+    },
+    photo: {
+      title: 'Check the specific photo or video',
+      evidence: 'Save the link to the listing and identify the exact photo or video and the policy concern. Google provides a separate way to report Business Profile media.'
+    },
+    feedback: {
+      title: 'Consider a measured public reply',
+      evidence: 'Check what happened using your business records. Keep private details out of your public reply and offer a practical way to follow up.'
+    }
+  };
+  const reportStages = {
+    new: {
+      text: 'If the evidence supports a policy concern, report the specific review and save the date you submitted it.',
+      label: 'See how to report a review on Google', href: reporting
+    },
+    pending: {
+      text: 'Check the existing report in Google’s tool. Keep the original report date and add any new evidence to your case record.',
+      label: 'Check your report status', href: reviewsTool
+    },
+    declined: {
+      text: 'Check if an appeal is available for this review. Google offers a one-time appeal where eligible. Explain the policy concern and what your evidence shows.',
+      label: 'Check appeal availability', href: reviewsTool
+    },
+    appealed: {
+      text: 'Monitor your existing appeal and watch for Google’s decision email. Keep your evidence with the original case.',
+      label: 'Check the existing case', href: reviewsTool
+    },
+    closed: {
+      text: 'Recheck Google’s final decision email or existing case. Google describes one ordinary appeal for an eligible review. A distinct new review can be assessed separately.',
+      label: 'Review the decision in Google’s tool', href: reviewsTool
+    }
+  };
   const form = document.getElementById('policy-check-form');
+  const modeButtons = [...document.querySelectorAll('#case-mode [data-case-mode]')];
+  const guidedFields = document.getElementById('case-guided');
+  const excerptFields = document.getElementById('case-excerpts');
+  const concernField = document.getElementById('case-concern');
+  const stageField = document.getElementById('case-stage');
   const wording = document.getElementById('case-wording');
   const link = document.getElementById('case-url');
   const start = document.getElementById('case-start');
@@ -81,12 +161,15 @@
   const findings = document.getElementById('policy-result-findings');
   const openReview = document.getElementById('policy-open-review');
   const googleGuide = document.getElementById('policy-google-guide');
+  const nextStep = document.getElementById('case-next-step');
+  const stageAdvice = document.getElementById('case-stage-advice');
   const notes = document.getElementById('casePreview');
   const steps = [...document.querySelectorAll('#case-steps li')];
   const stages = [form, question, result];
   const pricingDock = document.querySelector('.pricing-dock');
   let session;
   let busy = false;
+  let mode = 'guided';
 
   if (pricingDock && typeof IntersectionObserver === 'function') {
     new IntersectionObserver(([entry]) => {
@@ -103,6 +186,16 @@
     status.textContent = '';
     stages[stage].querySelector('h2').focus();
   }
+
+  function setMode(nextMode) {
+    mode = nextMode;
+    guidedFields.hidden = mode !== 'guided';
+    excerptFields.hidden = mode !== 'wording';
+    modeButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.caseMode === mode)));
+    status.textContent = '';
+  }
+
+  modeButtons.forEach(button => button.addEventListener('click', () => setMode(button.dataset.caseMode)));
 
   function questionButton(label, type, action) {
     const button = document.createElement('button');
@@ -263,11 +356,46 @@
     feedback: ['Consider a measured public reply', 'This reads like customer feedback on the details available. Look into the experience and make a short, professional reply if appropriate.']
   };
 
+  function chooseNextStep(estimate) {
+    if (estimate.policy === 'extortion' || session.concern === 'extortion') {
+      return {
+        text: 'Use Google’s dedicated extortion route for a demand tied to removing a review. Google advises against paying or engaging with the sender.',
+        label: 'Open Google’s extortion guidance', href: extortion
+      };
+    }
+    if (session.concern === 'photo') {
+      return {
+        text: 'Open the exact photo or video on your Business Profile and follow Google’s instructions for reporting media.',
+        label: 'See how to report a photo or video', href: mediaReporting
+      };
+    }
+    if (Object.hasOwn(reportStages, session.stage) && session.stage !== 'new') return reportStages[session.stage];
+    if (estimate.outcome === 'feedback') {
+      return {
+        text: 'Check your records before replying publicly. Use your own private contact channel if the conversation involves personal details.',
+        label: 'See Google’s guidance on replying', href: responding
+      };
+    }
+    if (session.stage === 'new' || estimate.outcome === 'possible') return reportStages.new;
+    return {
+      text: 'Check Google’s reporting options once you have a specific concern to document. If you already reported this review, check its status first.',
+      label: 'Open Google’s Reviews Management Tool', href: reviewsTool
+    };
+  }
+
   function finish(estimate, fromAI) {
-    const [title, description] = summaries[estimate.outcome];
+    const concern = Object.hasOwn(concernAdvice, session.concern) && concernAdvice[session.concern];
+    const [defaultTitle, summary] = summaries[estimate.outcome];
+    const title = concern ? concern.title : defaultTitle;
+    const description = concern && estimate.outcome === 'possible'
+      ? 'Use this checklist to see whether the concern fits Google’s policy. Confirm the details before you report it.'
+      : summary;
     const policy = Object.hasOwn(policies, estimate.policy) && policies[estimate.policy];
-    const evidence = ['Save the review link, date and a screenshot of the review in full.'];
-    if (policy) evidence.push(policy.title + '. ' + policy.next);
+    const evidence = [session.concern === 'photo'
+      ? 'Save the Business Profile link and record when and where you saw the photo or video.'
+      : 'Save the review link, date and a screenshot of the review in full.'];
+    if (concern) evidence.push(concern.evidence);
+    else if (policy) evidence.push(policy.title + '. ' + policy.next);
     else if (estimate.outcome === 'feedback') evidence.push('Check your records and keep the details needed to address the complaint privately.');
     else evidence.push('Check whether the location, date or service matches your records. Keep a record of any conflicting detail, repeated wording or relevant relationship you can verify.');
     if (estimate.excerpt) evidence.push('Wording to check in context: “' + estimate.excerpt + '”');
@@ -284,14 +412,19 @@
     openReview.hidden = !session.url;
     if (session.url) openReview.href = session.url.href;
     else openReview.removeAttribute('href');
-    googleGuide.href = estimate.policy === 'extortion' ? extortion : reporting;
-    googleGuide.textContent = estimate.policy === 'extortion' ? 'Google’s review extortion guidance' : 'Google’s reporting and appeals guide';
+    const next = chooseNextStep(estimate);
+    stageAdvice.textContent = next.text;
+    nextStep.href = next.href;
+    nextStep.textContent = next.label;
+    googleGuide.href = reporting;
+    googleGuide.textContent = 'Google’s review reporting and appeals guide';
+    googleGuide.hidden = next.href === reporting || next.href === extortion || next.href === mediaReporting || next.href === responding;
     notes.textContent = [
       'REVIEWSBOOST CASE BRIEF', method, '', title, description, '',
       'Review link: ' + (session.url?.href || '[Add the link if available]'),
       'Evidence to keep:', ...evidence.map(item => '- ' + item),
       '', 'My records: [Add dates and supporting documents]',
-      'Official guidance: ' + googleGuide.href, 'Google makes the final decision on removal.'
+      'Next step: ' + next.text, 'Official guidance: ' + next.href, 'Google makes the final decision on removal.'
     ].join('\n');
     document.getElementById('caseNotes').open = false;
     document.getElementById('notesStatus').textContent = '';
@@ -308,6 +441,13 @@
   form.addEventListener('submit', event => {
     event.preventDefault();
     if (busy) return;
+    if (mode === 'guided') {
+      const concern = concernField.value;
+      const outcome = concern === 'feedback' ? 'feedback' : Object.hasOwn(concernAdvice, concern) ? 'possible' : 'unclear';
+      session = { concern, stage: stageField.value, url: null };
+      finish({ outcome, policy: 'none', excerpt: '' }, false);
+      return;
+    }
     let text = wording.value.trim();
     let rawLink = link.value.trim();
     if (!rawLink && /^\S+$/.test(text) && googleLink(text)) {
@@ -323,7 +463,7 @@
       invalid(wording, 'Enter the review wording or its Google link to start.');
       return;
     }
-    session = { text: text.slice(0, wording.maxLength), url, used: 0, answers: [], online: location.origin === 'https://reviewsboost.ca' };
+    session = { text: text.slice(0, wording.maxLength), url, used: 0, answers: [], online: location.origin === 'https://reviewsboost.ca', stage: stageField.value };
     if (text) assess();
     else askForWording();
   });
@@ -334,11 +474,15 @@
   });
   document.getElementById('case-restart').addEventListener('click', () => {
     form.reset();
+    setMode('guided');
+    wording.removeAttribute('aria-invalid');
+    link.removeAttribute('aria-invalid');
     notes.textContent = '';
     openReview.removeAttribute('href');
     session = null;
     showStage(0);
   });
+  document.getElementById('case-edit').addEventListener('click', () => showStage(0));
 
   const notesStatus = document.getElementById('notesStatus');
   document.getElementById('copyCase').addEventListener('click', async () => {

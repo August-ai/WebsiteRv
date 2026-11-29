@@ -11,13 +11,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Free Google Review Removal Checker</title>
-  <meta name="description" content="Check a Google review for policy concerns using a link or excerpt. Answer up to two questions and get a case brief and evidence checklist.">
+  <meta name="description" content="Choose a review concern or paste a Google link or excerpt. Get an evidence checklist and the next step for a report or appeal.">
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
   <meta name="author" content="ReviewsBoost Editorial Team">
   <meta name="theme-color" content="#0885fe">
   <link rel="canonical" href="https://reviewsboost.ca/google-review-removal-checker.html">
   <link rel="stylesheet" href="content.css?v=20261121-editor-bio">
-  <link rel="stylesheet" href="review-tools.css?v=20261124-case-desk">
+  <link rel="stylesheet" href="review-tools.css?v=20261129-guided-check">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="site.webmanifest">
   <link rel="alternate" type="application/rss+xml" title="ReviewsBoost learning centre" href="https://reviewsboost.ca/feed.xml">
@@ -25,7 +25,7 @@
   <meta property="og:locale" content="en_CA">
   <meta property="og:site_name" content="ReviewsBoost">
   <meta property="og:title" content="Free Google Review Removal Checker">
-  <meta property="og:description" content="Check a Google review for policy concerns using a link or excerpt. Answer up to two questions and get a case brief and evidence checklist.">
+  <meta property="og:description" content="Choose a review concern or paste a Google link or excerpt. Get an evidence checklist and the next step for a report or appeal.">
   <meta property="og:url" content="https://reviewsboost.ca/google-review-removal-checker.html">
   <meta property="og:image" content="https://reviewsboost.ca/social-card.png">
   <meta property="og:image:width" content="1200">
@@ -33,18 +33,18 @@
   <meta property="og:image:alt" content="ReviewsBoost tools for managing Google reviews">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Free Google Review Removal Checker">
-  <meta name="twitter:description" content="Check a Google review for policy concerns using a link or excerpt. Answer up to two questions and get a case brief and evidence checklist.">
+  <meta name="twitter:description" content="Choose a review concern or paste a Google link or excerpt. Get an evidence checklist and the next step for a report or appeal.">
   <meta name="twitter:image" content="https://reviewsboost.ca/social-card.png">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@graph":[
     {"@type":"Organization","@id":"https://reviewsboost.ca/#organization","name":"ReviewsBoost","url":"https://reviewsboost.ca/"},
-    {"@type":"WebPage","@id":"https://reviewsboost.ca/google-review-removal-checker.html#webpage","url":"https://reviewsboost.ca/google-review-removal-checker.html","name":"Google Review Removal Checker","description":"A guided check for possible policy concerns in Google reviews, with a downloadable case brief.","datePublished":"2026-09-05","dateModified":"2026-11-24","inLanguage":"en-CA","mainEntity":{"@id":"https://reviewsboost.ca/google-review-removal-checker.html#tool"}},
-    {"@type":"WebApplication","@id":"https://reviewsboost.ca/google-review-removal-checker.html#tool","name":"Google Review Removal Checker","url":"https://reviewsboost.ca/google-review-removal-checker.html","applicationCategory":"BusinessApplication","operatingSystem":"Any web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"featureList":["Review link validation","Up to two follow-up questions","Downloadable case brief"],"creator":{"@type":"Organization","name":"ReviewsBoost Editorial Team","url":"https://reviewsboost.ca/editorial-policy.html#authorship"},"publisher":{"@id":"https://reviewsboost.ca/#organization"}},
+    {"@type":"WebPage","@id":"https://reviewsboost.ca/google-review-removal-checker.html#webpage","url":"https://reviewsboost.ca/google-review-removal-checker.html","name":"Google Review Removal Checker","description":"A guided check for possible policy concerns in Google reviews, with a downloadable case brief.","datePublished":"2026-09-05","dateModified":"2026-11-29","inLanguage":"en-CA","mainEntity":{"@id":"https://reviewsboost.ca/google-review-removal-checker.html#tool"}},
+    {"@type":"WebApplication","@id":"https://reviewsboost.ca/google-review-removal-checker.html#tool","name":"Google Review Removal Checker","url":"https://reviewsboost.ca/google-review-removal-checker.html","applicationCategory":"BusinessApplication","operatingSystem":"Any web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"featureList":["Guided check by review concern","Report and appeal stage guidance","Review wording or link check","Downloadable case brief"],"creator":{"@type":"Organization","name":"ReviewsBoost Editorial Team","url":"https://reviewsboost.ca/editorial-policy.html#authorship"},"publisher":{"@id":"https://reviewsboost.ca/#organization"}},
     {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://reviewsboost.ca/"},{"@type":"ListItem","position":2,"name":"Learning Centre","item":"https://reviewsboost.ca/blog.html"},{"@type":"ListItem","position":3,"name":"Review removal checker","item":"https://reviewsboost.ca/google-review-removal-checker.html"}]}
   ]}
   </script>
   <script src="case-assessment-questions.js?v=20261124" defer></script>
-  <script src="review-removal-checker.js?v=20261124-case-desk" defer></script>
+  <script src="review-removal-checker.js?v=20261129-guided-check" defer></script>
 
   <link rel="stylesheet" href="/pricing-shortcut.css?v=20261121">
 </head>
@@ -68,8 +68,7 @@
       <div class="container case-desk-width">
         <p class="eyebrow">Free tool for Canadian businesses</p>
         <h1>Google Review Removal Checker</h1>
-        <p class="lede">See whether a review raises a Google policy concern and what to save before you report it.</p>
-        <div class="meta-row"><span class="post-published">Published <time datetime="2026-09-05">September 5, 2026</time></span><span class="post-updated">Last updated <time datetime="2026-11-24">November 24, 2026</time></span></div>
+        <p class="lede">Find out what evidence to save and what to do next.</p>
       </div>
     </header>
     <section class="section alt checker-section" id="checker" aria-labelledby="checker-title">
@@ -87,18 +86,61 @@
           <div class="case-desk-work">
             <form class="evidence-form" id="policy-check-form" method="post" autocomplete="off" aria-labelledby="case-start-title">
               <fieldset id="checkerFields" disabled>
-                <h2 id="case-start-title" tabindex="-1">Start with what you have</h2>
-                <p class="case-intro">Enter the review wording, its Google link, or both.</p>
-                <div class="field">
-                  <label for="case-wording">Review wording</label>
-                  <textarea id="case-wording" rows="4" maxlength="3600" spellcheck="false" placeholder="Paste the relevant part of the review" aria-describedby="case-privacy"></textarea>
+                <h2 id="case-start-title" tabindex="-1">What happened?</h2>
+                <div class="case-modes" id="case-mode" role="group" aria-label="How to check the review">
+                  <button class="case-mode" type="button" data-case-mode="guided" aria-pressed="true">Choose a concern</button>
+                  <button class="case-mode" type="button" data-case-mode="wording" aria-pressed="false">Use wording or a link</button>
+                </div>
+                <div id="case-guided">
+                  <div class="field">
+                    <label for="case-concern">What concerns you most?</label>
+                    <select id="case-concern">
+                      <option value="">Choose a concern</option>
+                      <optgroup label="Who posted it or what happened">
+                        <option value="fake">Suspected fake review or rating</option>
+                        <option value="wrong">Wrong business, branch or service</option>
+                        <option value="duplicates">Repeated wording or a burst of reviews</option>
+                        <option value="incentive">A reward or incentive to post</option>
+                        <option value="conflict">Competitor, employee or other conflict</option>
+                      </optgroup>
+                      <optgroup label="Details in the review or messages">
+                        <option value="privacy">Private personal information</option>
+                        <option value="harassment">Threats or targeted harassment</option>
+                        <option value="offensive">Hate speech or offensive content</option>
+                        <option value="extortion">A demand tied to removing reviews</option>
+                        <option value="spam">Advertising, spam or off-topic comments</option>
+                        <option value="photo">An inappropriate photo or video</option>
+                      </optgroup>
+                      <optgroup label="Other situations">
+                        <option value="feedback">A genuine complaint or low rating</option>
+                        <option value="unsure">I’m not sure what applies</option>
+                      </optgroup>
+                    </select>
+                  </div>
+                </div>
+                <div id="case-excerpts" hidden>
+                  <div class="field">
+                    <label for="case-wording">Review wording</label>
+                    <textarea id="case-wording" rows="4" maxlength="3600" spellcheck="false" placeholder="Paste the relevant part of the review" aria-describedby="case-privacy"></textarea>
+                  </div>
+                  <div class="field">
+                    <label for="case-url">Google review link</label>
+                    <input id="case-url" type="text" inputmode="url" maxlength="2048" spellcheck="false" placeholder="https://maps.app.goo.gl/…">
+                  </div>
+                  <p class="fine-print" id="case-privacy">The online check uses the wording and your follow-up answers. Leave out names and private details. <a href="privacy-policy.html">Privacy Policy</a></p>
                 </div>
                 <div class="field">
-                  <label for="case-url">Google review link</label>
-                  <input id="case-url" type="text" inputmode="url" maxlength="2048" spellcheck="false" placeholder="https://maps.app.goo.gl/…">
+                  <label for="case-stage">Have you reported it to Google? <span class="case-optional">(optional)</span></label>
+                  <select id="case-stage">
+                    <option value="">Not sure or skip this step</option>
+                    <option value="new">I haven’t reported it</option>
+                    <option value="pending">Reported, decision pending</option>
+                    <option value="declined">Google found no policy violation</option>
+                    <option value="appealed">Appeal submitted, no decision yet</option>
+                    <option value="closed">Google sent a final appeal decision</option>
+                  </select>
                 </div>
-                <p class="fine-print" id="case-privacy">The online check uses the wording and your answers. Leave out names and other private details. <a href="privacy-policy.html">Privacy Policy</a></p>
-                <button class="button" id="case-start" type="submit">Start review check</button>
+                <button class="button" id="case-start" type="submit">Get next steps</button>
               </fieldset>
             </form>
             <section id="case-question" aria-labelledby="case-question-title" hidden>
@@ -112,6 +154,11 @@
               <p class="case-step-caption" id="case-method"></p>
               <h2 id="policy-result-title" tabindex="-1">Your case brief</h2>
               <p id="policy-result-advice"></p>
+              <div class="case-next">
+                <h3>What to do next</h3>
+                <p id="case-stage-advice"></p>
+                <a id="case-next-step" href="https://support.google.com/business/workflow/9945796">Open Google’s Reviews Management Tool</a>
+              </div>
               <div class="case-evidence">
                 <h3>What to document</h3>
                 <ul class="checker-findings" id="policy-result-findings"></ul>
@@ -125,7 +172,10 @@
                 <div class="tool-actions"><button class="button" id="copyCase" type="button">Copy brief</button><button class="button" id="downloadCase" type="button">Download .txt</button></div>
                 <p class="checker-status" id="notesStatus" role="status"></p>
               </details>
-              <button class="case-text-button" id="case-restart" type="button">Check another review</button>
+              <div class="case-result-tools">
+                <button class="case-text-button" id="case-edit" type="button">Edit answers</button>
+                <button class="case-text-button" id="case-restart" type="button">Check another review</button>
+              </div>
             </section>
           </div>
         </div>
@@ -138,7 +188,7 @@
         <h2 id="decision-table">What evidence belongs with each review concern?</h2>
         <figure class="guide-figure">
           <figcaption>How the review check works</figcaption>
-          <ol class="guide-steps"><li>Paste the review wording or link</li><li>Answer up to two follow-ups</li><li>Get a brief with evidence to save</li></ol>
+          <ol class="guide-steps"><li>Choose a concern or paste the review</li><li>Add the reporting stage if known</li><li>Get an evidence checklist and next step</li></ol>
         </figure>
         <p>Use this guide alongside <a href="https://support.google.com/contributionpolicy/answer/7400114">Google's content policies</a> to decide what to document before making a report.</p>
         <div class="table-wrap"><table class="comparison">
@@ -167,14 +217,15 @@
         <p><a href="google-review-evidence-worksheet.txt" download>Download the blank review evidence worksheet (.txt)</a>. Use one copy per review, or reference a shared timeline for related posts. It opens in any text editor and can be pasted into your internal case notes.</p>
         <p>Keep customer records and exposed personal details in a private evidence folder. Use attachment references in working notes; share supporting material only through the appropriate private reporting channel.</p>
         <h2 id="questions">Questions about this checker</h2>
-        <h3>What does the checker assess?</h3><p>It looks for possible policy concerns in the wording you paste and asks up to two questions if more context could help. When you start with a Google link, open it to copy the relevant wording or continue with what you know. Some concerns, including suspected fake reviews, need evidence beyond the text.</p>
+        <h3>What does the checker assess?</h3><p>Choose a concern to see what evidence would help and where to go next. If you paste a link or wording, the checker may ask up to two follow-up questions. Some concerns, such as suspected fake activity, need evidence beyond the review itself.</p>
         <p>If Google shows a rating with no comment, follow the <a href="one-star-google-review-no-text.html#evidence">evidence checklist for a star-only rating</a>.</p>
         <h3>How can I use the result?</h3><p>Save your notes so you know what to document before you report the review or ask our team for an assessment. <a href="/">Get help with a Google review</a>.</p>
-        <h3>Does the case text leave my browser?</h3><p>The online checker uses the wording you paste and your follow-up answers for analysis. Leave out names and private details. The fallback works in your browser, and copying or downloading the brief happens on your device.</p>
+        <h3>Does the case text leave my browser?</h3><p>The guided check processes your selections in your browser. When you choose the wording or link mode, the online checker uses your excerpt and follow-up answers. Leave out names and private details. Copying and downloading the brief happens on your device.</p>
         <h3>What if there is no clear policy issue?</h3><p>Use a measured reply and investigate the underlying experience. Start with our <a href="respond-to-google-reviews.html#inaccurate">response examples for disputed reviews</a> and <a href="get-more-google-reviews.html">genuine customer feedback workflow</a>.</p>
         <div class="author-box"><strong>Method and maintenance</strong><p>The <a href="editorial-policy.html#authorship">ReviewsBoost Editorial Team</a> maintains the evidence guidance and linked policy sources. The checker combines wording analysis with the facts you select. It can miss issues that require records outside the review. Send corrections through our <a href="online-reputation-management.html#contact">contact form</a>.</p></div>
         </article>
       </details>
+      <div class="meta-row"><span class="post-published">Published <time datetime="2026-09-05">September 5, 2026</time></span><span class="post-updated">Last updated <time datetime="2026-11-29">November 29, 2026</time></span></div>
     </div>
     <section class="related" aria-labelledby="related-title"><div class="container"><div class="section-head"><h2 id="related-title">More help with Google reviews</h2></div><div class="card-grid checker-related">
       <article class="card"><h3>Complete reporting guide</h3><p>Understand the assessment, reporting and follow-up process.</p><a href="remove-fake-google-review.html">Read the reporting workflow</a></article>

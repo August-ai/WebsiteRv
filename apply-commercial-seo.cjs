@@ -20,7 +20,7 @@ const metadata={
  'respond-to-google-reviews.html':{title:'How to Respond to Google Reviews: 30 Examples (2026)',description:'Find a reply for the situation you’re facing. Adapt 30 examples for Google reviews and learn what to acknowledge, keep private or take offline.'},
  'remove-fake-google-review.html':{title:'How to Remove a Fake Google Review in Canada',description:'Learn what evidence supports a fake Google review report and when an appeal is available. Get reporting steps and request a free assessment.'},
  'google-reviews-faq.html':{title:'ReviewsBoost FAQ | Google Review Removal in Canada',description:'What does ReviewsBoost charge? See when the CAD $45 upfront and $95 success fees apply, what to send and how the free assessment works.'},
- 'google-review-removal-checker.html':{title:'Free Google Review Removal Checker',description:'Check a Google review for policy concerns using a link or excerpt. Answer up to two questions and get a case brief and evidence checklist.'},
+ 'google-review-removal-checker.html':{title:'Free Google Review Removal Checker',description:'Choose a review concern or paste a Google link or excerpt. Get an evidence checklist and the next step for a report or appeal.'},
  'google-review-removal-time-study.html':{title:'Google Review Removal Time: What a 5-Day Median Misses',description:'See what a five-day median among removed reviews can tell you. Compare seven published groups and download the data, charts and methods.'},
  'google-reviews-staff-names-study.html':{title:'Can You Ask Customers to Name Staff in Google Reviews?',description:'See how Google’s staff-name rule applies to review requests and what 15 source estimates tell us. Download the charts and data for the study.'}
 };

@@ -36,7 +36,7 @@
   color: var(--navy);
   text-decoration: none;
 }
-.playbook-routes a:hover { color: var(--blue-dark); text-decoration: underline; }
+.playbook-routes a:hover { color: var(--blue-dark); }
 .playbook-routes span { color: var(--blue-dark); }
 .journal-collection[id] { scroll-margin-top: 84px; }
 .playbook-intro { max-width: 69ch; margin: 0 0 8px; }
@@ -181,7 +181,7 @@
 .journal-thumb--fees > span + span { border-left: 1px solid var(--line); }
 .journal-thumb--fees > span { display: grid; align-items: center; width: 100%; height: 100%; text-align: center; }
 .journal-feature h2 a, .journal-grid h3 a { color: var(--navy); text-decoration: none; }
-.journal-feature h2 a:hover, .journal-grid h3 a:hover { color: var(--blue-dark); text-decoration: underline; }
+.journal-feature h2 a:hover, .journal-grid h3 a:hover { color: var(--blue-dark); }
 
 .journal-research > [aria-labelledby="latest-research-title"] {
   margin-bottom: 14px;
