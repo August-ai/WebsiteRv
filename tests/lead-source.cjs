@@ -14,8 +14,9 @@ const server=http.createServer((req,res)=>{
   {query:'?gclid=LOCAL_CLICK',source:'paid_google',label:'Paid - Google Ads'},
   {query:'?gad_source=1',source:'paid_google',label:'Paid - Google Ads'},
   {query:'?gad_campaignid=123456789',source:'paid_google',label:'Paid - Google Ads'},
-  {query:'',referer:'https://www.google.ca/',source:'organic_google',label:'Organic - Google'},
-  {query:'?gclid=LOCAL_CLICK',consent:{analyticsConsent:false,advertisingConsent:false},source:'unknown',label:'Direct / unknown'}
+  {query:'',referer:'https://www.google.ca/search?q=PRIVATE_TERM',website:'www.google.ca',source:'organic_google',label:'Organic - Google'},
+  {query:'',referer:'https://news.example.ca/PRIVATE_PATH?x=PRIVATE_TERM',website:'news.example.ca',source:'referral',label:'Referral / other'},
+  {query:'?gclid=LOCAL_CLICK',referer:'https://news.example.ca/',consent:{analyticsConsent:false,advertisingConsent:false},source:'unknown',label:'Direct / unknown'}
  ]){
   const context=await browser.createBrowserContext(),page=await context.newPage(),posts=[],errors=[];
   // Local HTTP pages otherwise lose an HTTPS search referrer on downgrade.
@@ -42,12 +43,14 @@ const server=http.createServer((req,res)=>{
   await page.focus('[name=full_name]');await completePuppeteer(page);
   await page.$eval('#removalForm',form=>form.requestSubmit());await page.waitForSelector('#removalSuccess:not([hidden])');
   assert.equal(posts.length,1);const payload=posts[0];assert.equal(payload.get('traffic_source'),sample.source);
-  const legacyOwnerEmail='Reason: '+payload.get('reason');
-  assert.ok(legacyOwnerEmail.includes('[Traffic Source: '+sample.label+']'));
-  assert.ok(legacyOwnerEmail.includes('Keep this customer context'));
+  const sheetNotes=payload.get('reason');
+  assert.equal(payload.get('referring_website'),sample.website||'');
+  assert.ok(sheetNotes.includes('[Traffic Source: '+sample.label+']\n[Referring website: '+(sample.website||'Not provided')+']'));
+  assert.ok(!/PRIVATE_PATH|PRIVATE_TERM/.test(payload.toString()));
+  assert.ok(sheetNotes.includes('Keep this customer context'));
   assert.equal((payload.get('reason').match(/\[Traffic Source:/g)||[]).length,1);
   assert.ok(!payload.toString().includes('LOCAL_CLICK'),'Click identifier must not enter the lead record');
   assert.deepEqual(errors,[]);await context.close();
  }
- console.log('PASS: default-state Google Ads click/aggregate tags, organic Google and explicit opt-out forms expose fixed source labels in legacy Reason/email; one POST, customer context preserved, no click ID forwarded. All submissions mocked.');
+ console.log('PASS: default-state Google Ads click/aggregate tags, organic Google, referrals and explicit opt-out forms expose the source and available domain in the submitted sheet notes; one POST, customer context preserved, no click ID forwarded. All submissions mocked.');
 }finally{if(browser)await browser.close();server.closeAllConnections();server.close();}})().catch(error=>{console.error(error);process.exitCode=1;});

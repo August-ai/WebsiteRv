@@ -18,7 +18,7 @@ function submissionAcknowledgements(value) {
   return { text: text.replace(record, ''), records: text.match(record) || [] };
 }
 
-// Hide generated metadata in emails; customer notes/source/references remain.
+// Remove only complete, generated legal records; preserve the surrounding customer text.
 function notificationBodyWithoutAcknowledgement(body) {
   return submissionAcknowledgements(body).text;
 }
@@ -155,7 +155,6 @@ function doPost(e) {
     var reviewCount = field('review_count', 'reviews_to_remove', 'review_quantity') || 'N/A';
     var reviewLinks = field('review_links') || 'N/A';
     var reason = field('reason') || 'None Provided';
-    var trafficSource = reviewsBoostTrafficSource(data.traffic_source);
     var requestId = field('request_id');
     if (!/^RB-[a-z0-9-]{10,60}$/i.test(requestId)) requestId = 'RB-' + Utilities.getUuid();
     var referenceLine = 'Request reference: ' + requestId;
@@ -228,36 +227,14 @@ function doPost(e) {
       lock.releaseLock();
     }
 
-    var subject = formLabel + ' from ' + fullName;
-    var body = 'You received a new submission!\n\n' +
-      referenceLine + '\n' +
-      'Form Type: ' + formLabel + '\n' +
-      'Traffic Source: ' + trafficSource + '\n' +
-      '----------------------------------------\n' +
-      'Full Name: ' + fullName + '\n' +
-      'Business Name: ' + businessName + '\n' +
-      'Email Address: ' + email + '\n' +
-      'Phone: ' + phone + '\n' +
-      'Preferred Contact Method: ' + contactMethod + '\n' +
-      'Contact Detail: ' + contactInfo + '\n' +
-      (formType === 'remove_reviews' ? platformName + ' Profile URL: ' : 'Public Business Profile URL: ') + businessUrl + '\n\n';
-
-    if (selectedPlan !== 'N/A') {
-      body += (formType === 'remove_reviews' ? 'Selected Removal Service: ' : 'Requested Reputation Service: ') + selectedPlan + '\n';
-    }
-    if (formType === 'remove_reviews') {
-      body += 'Reviews to Remove: ' + reviewCount + '\n' +
-        'Review Links: ' + (reviewLinks !== 'N/A' ? reviewLinks :
-          'Not provided - use the submitted profile and identifying details to locate the review(s), up to the requested quantity.') + '\n' +
-        'Removal Reason: ' + reason + '\n';
-    } else {
-      body += 'Additional Details: ' + reason + '\n';
-    }
+    var subject = formLabel + ' from ' + fullName.replace(/[\r\n]+/g, ' ').slice(0, 160);
+    var body = reviewsBoostOwnerEmail(fullName, businessName, email,
+      field('business_url'), field('review_links'), field('reason'), referenceLine);
 
     var myEmail = settings.notificationEmail;
     var notificationSent = false;
     // A mail failure must not turn an already-saved lead into an error response.
-    try { MailApp.sendEmail(myEmail, subject, notificationBodyWithoutAcknowledgement(body)); notificationSent = true; }
+    try { MailApp.sendEmail(myEmail, subject, body); notificationSent = true; }
     catch (notificationError) { console.error('Owner notification failed for ' + requestId); }
     if (SEND_CUSTOMER_RECEIPTS && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && email.length <= 254) {
       try {
@@ -285,14 +262,47 @@ function doPost(e) {
   }
 }
 
-// Fixed CRM labels only; never echo raw URL, UTM, referrer or click ID values.
-function reviewsBoostTrafficSource(value) {
-  var labels = {
-    paid_google: 'Paid - Google Ads', paid_other: 'Paid - Other campaign',
-    organic_google: 'Organic - Google', organic_bing: 'Organic - Bing',
-    organic_other: 'Organic - Other search', referral: 'Referral / other'
-  };
-  return typeof value === 'string' && Object.prototype.hasOwnProperty.call(labels, value) ? labels[value] : 'Direct / unknown';
+// Format the owner's copy separately from the full lead record in Sheets.
+function reviewsBoostOwnerEmail(name, business, email, profile, reviews, reason, referenceLine) {
+  var sections = ['Name: ' + name + '\nBusiness name: ' + business + '\nEmail: ' + email];
+  var links = new Map();
+  function addLink(entry) {
+    if (entry && entry !== 'N/A' && !links.has(entry)) links.set(entry, links.size + 1);
+  }
+  function listedUrls(line) {
+    var parts = line.trim().split(/\s+/);
+    return parts.every(function (part) { return /^(?:https?:\/\/|www\.)\S+$/i.test(part); }) ? parts : [];
+  }
+  [profile, reviews].forEach(function (field) {
+    field.split(/\r?\n/).forEach(function (line) {
+      var urls = listedUrls(line);
+      if (urls.length) urls.forEach(addLink);
+      else addLink(line.trim()); // A profile field can also contain identifying text.
+    });
+  });
+
+  var notes = notificationBodyWithoutAcknowledgement(reason).trim()
+    .replace(/^\[Traffic Source: [^\]\r\n]+\](?:\r?\n|$)(?:\[Referring website: [^\]\r\n]+\](?:\r?\n|$))?/, '')
+    .split(/\r?\n/).filter(function (line) {
+      var urls = listedUrls(line);
+      urls.forEach(addLink);
+      return !urls.length && line.trim() !== referenceLine && !links.has(line.trim());
+    }).join('\n');
+  var hasLinkReference = false;
+  notes = notes.replace(/(?:https?:\/\/|www\.)[^\s<>"']+/gi, function (token) {
+    // Keep an inline reference readable when the same URL is already listed above.
+    var url = links.has(token) ? token : token.replace(/[.,;:!?)}\]]+$/, '');
+    if (!links.has(url)) return token;
+    hasLinkReference = true;
+    return '[' + links.get(url) + ']' + token.slice(url.length);
+  }).trim();
+  if (links.size) {
+    var items = [];
+    links.forEach(function (number, entry) { items.push((hasLinkReference ? '[' + number + '] ' : '') + entry); });
+    sections.push('Links:\n' + items.join('\n'));
+  }
+  if (notes) sections.push('Extra context:\n' + notes);
+  return sections.join('\n\n');
 }
 
 function reviewsBoostFormSettings() {

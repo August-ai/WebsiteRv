@@ -1,5 +1,11 @@
 # ReviewsBoost forms and Google Sheets
 
+## Owner notification format
+
+The owner email shows the contact name, business name and email address, followed by any supplied links and extra context. The full lead record, including attribution, request reference and optional phone number, remains in the leads sheet. This format supersedes the earlier email examples below.
+
+Copy this site's complete [google-apps-script.gs](google-apps-script.gs) into `Code.gs` in the existing ReviewsBoost Forms - Turnstile project. Save and edit the current web app deployment under **Deploy > Manage deployments > Edit > New version > Deploy**. Keep its existing URL and Script Properties.
+
 ## November 17: Google Ads versus organic on new leads
 
 New enquiries identify valid `gclid`, `gbraid`, `wbraid`, `gad_source` and
@@ -10,7 +16,7 @@ Google's aggregate-tag reference:
 https://support.google.com/google-ads/answer/16193746?hl=en.
 
 The START of the existing **Reason/Notes** cell (column L) contains the label,
-such as `[Traffic Source: Paid - Google Ads]`; owner emails include it as well.
+such as `[Traffic Source: Paid - Google Ads]`.
 **No Apps Script update, new project or new Sheet column is needed.**
 Publish the four updated form pages, enquiry-flow.js and measurement.js together
 (runtime `20261117-lead-source`). The current endpoint, Sheet layout, Turnstile,

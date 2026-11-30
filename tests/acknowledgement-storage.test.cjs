@@ -49,7 +49,7 @@ test(brand + ': future lead archives the full block before cleaning email/main n
   assert.match(f.book.audit().rows[0][5],/\[Submission acknowledgement\]/);
   assert.ok(f.book.actions.indexOf('append:'+brand+' Acknowledgements') < f.book.actions.indexOf('set:Leads'));
   for(const text of ['Keep customer notes.','Keep trailing notes.','Traffic Source: Paid - Google Ads','Request reference: RB-']){
-    assert.ok(f.book.rows[0][11].includes(text));assert.ok(f.emails[0][2].includes(text));
+    assert.ok(f.book.rows[0][11].includes(text));assert.equal(f.emails[0][2].includes(text),text.startsWith('Keep'));
   }
   assert.ok(!f.book.rows[0][11].includes(record));assert.ok(!f.emails[0][2].includes(record));
   assert.equal(f.emails.length,1);assert.equal(f.locked(),false);

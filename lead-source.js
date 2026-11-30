@@ -16,6 +16,14 @@
     return host === domain || host.endsWith('.' + domain);
   }
 
+  function publicWebsite(host) {
+    if (typeof host !== 'string') return '';
+    const name = host.toLowerCase().replace(/\.$/, '');
+    if (name.length > 253 || !/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+(?:[a-z]{2,63}|xn--[a-z0-9-]{2,59})$/.test(name)) return '';
+    if (hostIs(name, 'reviewsboost.ca') || /\.(?:localhost|local|localdomain|internal|intranet|lan|home|test|example|invalid|onion)$/.test(name) || hostIs(name, 'home.arpa')) return '';
+    return name;
+  }
+
   function detectVisit() {
     const url = new URL(window.location.href);
     const params = url.searchParams;
@@ -23,8 +31,10 @@
     const aggregate = ['gad_source', 'gad_campaignid'].find(name => params.has(name));
     const medium = (params.get('utm_medium') || '').trim().toLowerCase();
     const campaignSource = (params.get('utm_source') || '').trim().toLowerCase();
-    const referrer = document.referrer ? new URL(document.referrer) : null;
-    const internal = referrer && (referrer.origin === url.origin || (sites.includes(referrer.hostname) && sites.includes(url.hostname)));
+    let referrer;
+    try { if (document.referrer) referrer = new URL(document.referrer); } catch (_) { /* Browser did not provide a valid URL. */ }
+    const internal = referrer && (referrer.origin === url.origin || (hostIs(referrer.hostname.replace(/\.$/, ''), 'reviewsboost.ca') && sites.includes(url.hostname)));
+    const website = referrer && !internal && ['http:', 'https:'].includes(referrer.protocol) ? publicWebsite(referrer.hostname) : '';
     const tagged = click || aggregate || ['utm_medium', 'utm_source', 'utm_campaign', 'utm_id'].some(name => params.has(name));
     let source = 'unknown';
 
@@ -47,7 +57,7 @@
       else if (['search.yahoo.com', 'duckduckgo.com', 'ecosia.org', 'search.brave.com'].some(domain => hostIs(host, domain))) source = 'organic_other';
       else source = 'referral';
     }
-    return { source, carry: Boolean(internal && !tagged), published: url.protocol === 'https:' && sites.includes(url.hostname) };
+    return { source, website, carry: Boolean(internal && !tagged), published: url.protocol === 'https:' && sites.includes(url.hostname) };
   }
 
   const visit = detectVisit();
@@ -55,17 +65,24 @@
   const privacy = () => window.navigator.globalPrivacyControl === true;
   const allowed = (source, consent) => !privacy() && Boolean(source.startsWith('paid_') ? consent?.advertisingConsent : consent?.analyticsConsent);
 
-  // Store only the fixed channel enum and an expiry, after the relevant opt-in.
+  function usable(saved, consent) {
+    return saved && (Object.hasOwn(labels, saved.source) || (saved.source === 'unknown' && publicWebsite(saved.website))) &&
+      Number.isFinite(saved.expires) && saved.expires > Date.now() && allowed(saved.source, consent);
+  }
+
+  // The single consented attribution record can carry a public hostname, never a full URL.
   function sync() {
     const consent = choice();
     if (!visit.published || (!consent?.choiceRecorded && !privacy())) return;
     try {
       const storage = window.sessionStorage;
-      if (visit.source !== 'unknown' && allowed(visit.source, consent)) {
-        storage.setItem(key, JSON.stringify({ source: visit.source, expires: Date.now() + lifetime }));
+      if ((visit.source !== 'unknown' || visit.website) && allowed(visit.source, consent)) {
+        const record = { source: visit.source, expires: Date.now() + lifetime };
+        if (visit.website) record.website = visit.website;
+        storage.setItem(key, JSON.stringify(record));
       } else if (visit.carry && (allowed('paid_google', consent) || allowed('organic_google', consent))) {
         const saved = JSON.parse(storage.getItem(key));
-        if (!saved || !Object.hasOwn(labels, saved.source) || !allowed(saved.source, consent) || saved.expires <= Date.now()) storage.removeItem(key);
+        if (!usable(saved, consent)) storage.removeItem(key);
       } else {
         storage.removeItem(key);
       }
@@ -75,16 +92,23 @@
   function details() {
     const consent = choice();
     let source = visit.source;
-    if (privacy() || (consent && consent.choiceRecorded !== false && !allowed(source, consent))) source = 'unknown';
+    let website = visit.website;
+    if (privacy() || (consent && consent.choiceRecorded !== false && !allowed(source, consent))) {
+      source = 'unknown';
+      website = '';
+    }
 
     if (source === 'unknown' && visit.published && visit.carry && consent?.choiceRecorded &&
         (allowed('paid_google', consent) || allowed('organic_google', consent))) {
       try {
         const saved = JSON.parse(window.sessionStorage.getItem(key));
-        if (saved && Object.hasOwn(labels, saved.source) && saved.expires > Date.now() && allowed(saved.source, consent)) source = saved.source;
+        if (usable(saved, consent)) {
+          source = saved.source;
+          website = publicWebsite(saved.website);
+        }
       } catch (_) { /* The current page can still provide context. */ }
     }
-    return { source, label: labels[source] || 'Direct / unknown' };
+    return { source, label: labels[source] || 'Direct / unknown', website };
   }
 
   window.ReviewsBoostLeadSource = Object.freeze({ details, sync });

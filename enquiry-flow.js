@@ -401,8 +401,10 @@ function leadInputErrors(data, requireReviewCount) {
     if (window.SubmissionTerms) window.SubmissionTerms.prepare(payload);
     var visitSource = window.ReviewsBoostLeadSource?.details() || { source: 'unknown', label: 'Direct / unknown' };
     payload.set('traffic_source', visitSource.source);
-    // Compatible with existing handlers: Reason already reaches Sheets and email.
-    payload.set('reason', '[Traffic Source: ' + visitSource.label + ']\n' + String(payload.get('reason') || ''));
+    payload.set('referring_website', visitSource.website || '');
+    // Keep the full attribution with the lead in the existing Reason column, including on older endpoints.
+    payload.set('reason', '[Traffic Source: ' + visitSource.label + ']\n[Referring website: ' +
+      (visitSource.website || 'Not provided') + ']\n' + String(payload.get('reason') || ''));
     var rejectedInput = null;
     busy = true; submit.disabled = true; back.disabled = true; form.setAttribute('aria-busy', 'true');
     var inputs = Array.from(form.querySelectorAll('input, textarea, select'));

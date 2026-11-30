@@ -10,7 +10,7 @@ function classify({query='',referrer='',consent,gpc=false}={}){
  if(consent)window.ReviewsBoostMeasurement={status:()=>consent};
  const context={window,document:{referrer},URL};vm.runInNewContext(source,context);
  const result=window.ReviewsBoostLeadSource.details();assert.equal(storageReads,0);
- assert.deepEqual(Object.keys(result).sort(),['label','source']);
+ assert.deepEqual(Object.keys(result).sort(),['label','source','website']);
  assert.ok(!/PRIVATE|LOCAL_CLICK|https:|@/.test(JSON.stringify(result)));
  return result;
 }
@@ -48,4 +48,42 @@ test('before an optional choice, current-page context reaches the private lead w
  assert.equal(classify({referrer:'https://www.google.ca/',consent}).source,'organic_google');
  assert.equal(classify({query:'?gad_source=1',consent:{...consent,choiceRecorded:true}}).source,'unknown');
  assert.equal(classify({query:'?gad_source=1',consent,gpc:true}).source,'unknown');
+});
+
+test('actual external DNS names are distinct from campaign labels and strip all other URL components',()=>{
+ const referral='https://NEWS.Example.ca.:8443/PRIVATE_PATH?q=PRIVATE_QUERY#PRIVATE_HASH';
+ assert.equal(classify({referrer:referral}).website,'news.example.ca');
+ assert.equal(classify({query:'?gclid=LOCAL_CLICK',referrer:referral}).website,'news.example.ca');
+ for(const referrer of ['https://staff.reviewsboost.ca/help','http://127.0.0.1/','http://[::1]/','http://printer.lan/','https://test.invalid/', 'file:///PRIVATE_PATH','broken','']){
+  assert.equal(classify({referrer}).website,'');
+ }
+ assert.equal(classify({query:'?utm_source=example.ca&utm_medium=referral'}).website,'');
+ assert.equal(classify({referrer:referral,consent:{choiceRecorded:true,analyticsConsent:false}}).website,'');
+ assert.equal(classify({referrer:referral,gpc:true}).website,'');
+});
+
+test('consented internal navigation keeps the source and hostname together; independent visits and expired records clear them',()=>{
+ const key='reviewsboost.lead-source.v1',records=new Map();
+ const consent={choiceRecorded:true,analyticsConsent:true,advertisingConsent:true};
+ function openPage(referrer,search=''){
+  const sessionStorage={setItem:(k,v)=>records.set(k,v),getItem:k=>records.get(k)||null,removeItem:k=>records.delete(k)};
+  const window={location:{href:'https://reviewsboost.ca/'+search},navigator:{},sessionStorage,ReviewsBoostMeasurement:{status:()=>consent}};
+  vm.runInNewContext(source,{window,document:{referrer},URL});
+  window.ReviewsBoostLeadSource.sync();
+  return window.ReviewsBoostLeadSource.details();
+ }
+ openPage('https://journal.example.ca/PRIVATE_PATH?q=PRIVATE_QUERY');
+ assert.equal(openPage('https://reviewsboost.ca/blog.html').website,'journal.example.ca');
+ assert.ok(!/PRIVATE|https:/.test(records.get(key)));
+ openPage('https://www.reviewsboost.ca/', '?gclid=LOCAL_CLICK');
+ assert.equal(openPage('https://reviewsboost.ca/').source,'paid_google');
+ assert.equal(openPage('https://reviewsboost.ca/').website,'');
+ records.set(key,JSON.stringify({source:'referral',website:'journal.example.ca',expires:Date.now()-1}));
+ assert.equal(openPage('https://reviewsboost.ca/').website,'');
+ assert.equal(records.has(key),false);
+ records.set(key,JSON.stringify({source:'organic_google',expires:Date.now()+60000}));
+ const older=openPage('https://reviewsboost.ca/');
+ assert.equal(older.source,'organic_google');assert.equal(older.website,'');
+ openPage('https://directory.example.ca/');
+ assert.equal(openPage('').website,'');
 });

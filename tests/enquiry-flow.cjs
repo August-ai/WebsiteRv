@@ -102,6 +102,7 @@ const server = http.createServer((req,res) => {
       assert.ok(requests[0].get('reason').startsWith('[Traffic Source: Direct / unknown]\n'));
       assert.match(requests[0].get('reason'),/Request reference: RB-/);
       assert.equal(requests[0].get('terms_version'),'2026-11-21-lead-funnel');
+      assert.equal(requests[0].get('privacy_version'),'2026-11-30-referring-website');
       assert.match(requests[0].get('reason'),/\[Submission acknowledgement\]/);
       assert.match(requests[0].get('reason'),/https:\/\/reviewsboost.ca\/terms-of-service.html/);
       assert.equal((requests[0].get('reason').match(/\[Submission acknowledgement\]/g)||[]).length,1,'Record terms once');
