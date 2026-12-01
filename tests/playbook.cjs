@@ -42,6 +42,7 @@ async function run() {
       if (response) assert.equal(response.status(), 200, url);
     }
     async function fits(label) {
+      await page.waitForFunction(() => document.readyState === 'complete');
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), label + ' overflows');
     }
     async function follow(scope, href) {
