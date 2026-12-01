@@ -9,16 +9,16 @@
   </url>
   <url>
     <loc>https://reviewsboost.ca/suppression-avis-google.html</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://reviewsboost.ca/"/>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://reviewsboost.ca/suppression-avis-google.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://reviewsboost.ca/"/>
   </url>
   <url>
     <loc>https://reviewsboost.ca/online-reputation-management.html</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
-  <url><loc>https://reviewsboost.ca/blog.html</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://reviewsboost.ca/blog.html</loc><lastmod>2026-11-30</lastmod></url>
   <url>
     <loc>https://reviewsboost.ca/google-review-removal-auto-repair-shops.html</loc>
     <lastmod>2026-11-28</lastmod>
@@ -61,11 +61,16 @@
   </url>
   <url>
     <loc>https://reviewsboost.ca/google-review-removal-dental-clinics.html</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <image:image><image:loc>https://reviewsboost.ca/dental-patient-choosing-clinic.webp</image:loc></image:image>
     <image:image><image:loc>https://reviewsboost.ca/dental-google-rating-comparison.webp</image:loc></image:image>
   </url>
-  <url><loc>https://reviewsboost.ca/google-review-wrong-business.html</loc><lastmod>2026-11-28</lastmod><image:image><image:loc>https://reviewsboost.ca/google-review-wrong-business-visual.webp</image:loc></image:image></url>
+  <url>
+    <loc>https://reviewsboost.ca/google-reviews-psychotherapy-clinics.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <image:image><image:loc>https://reviewsboost.ca/google-reviews-psychotherapy-clinics-visual.webp</image:loc></image:image>
+  </url>
+  <url><loc>https://reviewsboost.ca/google-review-wrong-business.html</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://reviewsboost.ca/google-review-wrong-business-visual.webp</image:loc></image:image></url>
   <url><loc>https://reviewsboost.ca/one-star-google-review-no-text.html</loc><lastmod>2026-11-24</lastmod><image:image><image:loc>https://reviewsboost.ca/one-star-google-review-no-text-visual.webp</image:loc></image:image><image:image><image:loc>https://reviewsboost.ca/one-star-google-rating-equivalence.png</image:loc></image:image></url>
   <url><loc>https://reviewsboost.ca/google-review-removal-cost-canada.html</loc><lastmod>2026-11-24</lastmod><image:image><image:loc>https://reviewsboost.ca/google-review-removal-cost-canada-visual.webp</image:loc></image:image></url>
   <url><loc>https://reviewsboost.ca/paid-google-review-removal.html</loc><lastmod>2026-11-28</lastmod><image:image><image:loc>https://reviewsboost.ca/paid-google-review-removal-visual.webp</image:loc></image:image></url>
@@ -87,7 +92,7 @@
   <url><loc>https://reviewsboost.ca/google-reviews-not-showing.html</loc><lastmod>2026-09-23</lastmod><image:image><image:loc>https://reviewsboost.ca/google-reviews-not-showing-visual.webp</image:loc></image:image></url>
   <url>
     <loc>https://reviewsboost.ca/respond-to-google-reviews.html</loc>
-    <lastmod>2026-09-13</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <image:image><image:loc>https://reviewsboost.ca/respond-to-google-reviews-visual.webp</image:loc></image:image><image:image><image:loc>https://reviewsboost.ca/google-review-response-framework.svg</image:loc></image:image>
   </url>
   <url><loc>https://reviewsboost.ca/remove-fake-google-review.html</loc><lastmod>2026-09-13</lastmod><image:image><image:loc>https://reviewsboost.ca/remove-fake-google-review-visual.webp</image:loc></image:image></url>
