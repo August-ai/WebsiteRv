@@ -68,7 +68,7 @@
   const reviewsTool = 'https://support.google.com/business/workflow/9945796';
   const extortion = 'https://support.google.com/business/answer/16404809';
   const mediaReporting = 'https://support.google.com/business/answer/6130451';
-  const responding = 'https://support.google.com/business/answer/3474050';
+  const replyWorkflow = 'respond-to-google-reviews.html#workflow';
   const concernAdvice = {
     fake: {
       title: 'Check whether the review describes a genuine experience',
@@ -163,6 +163,7 @@
   const googleGuide = document.getElementById('policy-google-guide');
   const nextStep = document.getElementById('case-next-step');
   const stageAdvice = document.getElementById('case-stage-advice');
+  const assessmentActions = result.querySelector('.checker-result-actions');
   const notes = document.getElementById('casePreview');
   const steps = [...document.querySelectorAll('#case-steps li')];
   const stages = [form, question, result];
@@ -174,7 +175,7 @@
   if (pricingDock && typeof IntersectionObserver === 'function') {
     new IntersectionObserver(([entry]) => {
       pricingDock.classList.toggle('policy-dock-obscured', entry.isIntersecting);
-    }).observe(result.querySelector('.checker-result-actions'));
+    }).observe(assessmentActions);
   }
 
   function showStage(stage) {
@@ -369,13 +370,13 @@
         label: 'See how to report a photo or video', href: mediaReporting
       };
     }
-    if (Object.hasOwn(reportStages, session.stage) && session.stage !== 'new') return reportStages[session.stage];
     if (estimate.outcome === 'feedback') {
       return {
-        text: 'Check your records before replying publicly. Use your own private contact channel if the conversation involves personal details.',
-        label: 'See Google’s guidance on replying', href: responding
+        text: 'Check what happened with your team. Keep personal details out of your public reply and offer a private way to follow up. Report or appeal only if you can document a specific policy concern.',
+        label: 'Use the review reply workflow', href: replyWorkflow
       };
     }
+    if (Object.hasOwn(reportStages, session.stage) && session.stage !== 'new') return reportStages[session.stage];
     if (session.stage === 'new' || estimate.outcome === 'possible') return reportStages.new;
     return {
       text: 'Check Google’s reporting options once you have a specific concern to document. If you already reported this review, check its status first.',
@@ -418,13 +419,16 @@
     nextStep.textContent = next.label;
     googleGuide.href = reporting;
     googleGuide.textContent = 'Google’s review reporting and appeals guide';
-    googleGuide.hidden = next.href === reporting || next.href === extortion || next.href === mediaReporting || next.href === responding;
+    const needsReply = next.href === replyWorkflow;
+    assessmentActions.hidden = needsReply;
+    googleGuide.hidden = needsReply || next.href === reporting || next.href === extortion || next.href === mediaReporting;
     notes.textContent = [
       'REVIEWSBOOST CASE BRIEF', method, '', title, description, '',
       'Review link: ' + (session.url?.href || '[Add the link if available]'),
       'Evidence to keep:', ...evidence.map(item => '- ' + item),
       '', 'My records: [Add dates and supporting documents]',
-      'Next step: ' + next.text, 'Official guidance: ' + next.href, 'Google makes the final decision on removal.'
+      'Next step: ' + next.text, (needsReply ? 'Reply guide: ' : 'Official guidance: ') + new URL(next.href, 'https://reviewsboost.ca/').href,
+      'Google makes the final decision on removal.'
     ].join('\n');
     document.getElementById('caseNotes').open = false;
     document.getElementById('notesStatus').textContent = '';

@@ -91,7 +91,7 @@
             },
             "description": "Calculates a range of new five-star reviews needed when the public rating is rounded, with exact-average and estimated display targets.",
             "datePublished": "2026-09-02",
-            "dateModified": "2026-09-06",
+            "dateModified": "2026-11-30",
             "featureList": ["Rounded-rating uncertainty range", "Exact-average targets", "Shareable calculation links"],
             "creator": {
               "@type": "Organization",
@@ -166,7 +166,8 @@
               your target rating. Enter your current rating and review count
               for a free, instant estimate in your browser.
             </p>
-          <div class="meta-row"><span class="post-published">Published <time datetime="2026-09-02">September 2, 2026</time></span><span class="post-updated">Last updated <time datetime="2026-09-06">September 6, 2026</time></span></div>
+          <div class="meta-row"><span class="post-published">Published <time datetime="2026-09-02">September 2, 2026</time></span><span class="post-updated">Last updated <time datetime="2026-11-30">November 30, 2026</time></span></div>
+            <noscript><p>Saved calculations require JavaScript. Use the <a href="#formula">formula and worked examples</a> to calculate without it.</p></noscript>
             <p class="fine-print">Need help protecting your business reputation? Our <a href="online-reputation-management.html#canada">online service area covers all of Canada</a>.</p>
           </div>
           <aside class="hero-card" aria-label="Calculator limitation">
@@ -193,7 +194,7 @@
               rating. Use a known exact average only if you have the underlying data.
             </p>
           </div>
-          <form class="calculator" id="ratingCalculator">
+          <form class="calculator" id="ratingCalculator" hidden>
             <div class="field-grid">
               <div class="field">
                 <label for="ratingSource">Where is your current rating from?</label>
@@ -262,6 +263,7 @@
             <div
               class="result"
               id="calculatorResult"
+              tabindex="-1"
               role="status"
               aria-live="polite"
             >
@@ -278,7 +280,7 @@
               anyone else.
             </p>
           </form>
-          <noscript><p>The interactive calculation needs JavaScript. The formula, worked examples and rounding table below are available without it.</p></noscript>
+          <noscript><p>Use the <a href="#formula">formula and worked examples</a> for a manual calculation.</p></noscript>
         </div>
       </section>
       <div class="container article-shell">
@@ -544,7 +546,7 @@
         </div>
       </div>
     </footer>
-    <script type="module" src="review-rating-calculator.mjs?v=20261128-policy-link"></script>
+    <script type="module" src="review-rating-calculator.mjs?v=20261130-saved-plan"></script>
 
   <div class="pricing-dock"><a class="pricing-shortcut" href="/#pricing" lang="en-CA">Google Removal Prices <span aria-hidden="true">↗</span></a></div>
   </body>

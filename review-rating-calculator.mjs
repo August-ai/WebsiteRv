@@ -68,12 +68,24 @@ share.addEventListener('click', async () => {
   }
 });
 function restorePlan() {
-  if (!location.hash.startsWith('#plan=')) return;
-  const parameters = new URLSearchParams(location.hash.slice(6));
+  const hash = location.hash;
+  if (!hash.startsWith('#plan=')) return;
+  const parameters = new URLSearchParams(hash.slice(6));
+  if (!controls.some(name => parameters.has(name))) return;
   for (const name of controls) {
     if (parameters.has(name)) form.elements[name].value = parameters.get(name);
   }
-  calculate();
+  if (!calculate()) return;
+
+  requestAnimationFrame(() => {
+    if (location.hash !== hash) return;
+    const header = document.querySelector('.site-header');
+    const headerOffset = getComputedStyle(header).position === 'sticky' ? header.offsetHeight : 0;
+    result.style.scrollMarginBlockStart = `${headerOffset + 12}px`;
+    result.focus({ preventScroll: true });
+    result.scrollIntoView({ block: 'start', behavior: 'instant' });
+  });
 }
+form.hidden = false;
 window.addEventListener('hashchange', restorePlan);
 restorePlan();
